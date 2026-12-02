@@ -1,0 +1,6 @@
+{
+  "name": "Өнөр · Бие Сэтгэлийн Орон Зай",
+  "description": "Япон улсад амьдарч буй сэтгэлзүйч, бариа засалч Өнөржаргалын бие ба сэтгэлийг нэгтгэх ганцаарчилсан зөвлөгөө, сэргээх заслын үйлчилгээ.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
