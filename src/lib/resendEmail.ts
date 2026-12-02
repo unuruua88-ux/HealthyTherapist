@@ -21,7 +21,7 @@ export interface SendEmailResult {
   message: string;
 }
 
-const PRACTITIONER_RECIPIENT = 'Unuruu.a88@gmail.com';
+const PRACTITIONER_RECIPIENT = 'unuruu.a88@gmail.com';
 const BANK_ACCOUNT = '5561237264';
 const PRACTITIONER_PHONE = '08057848886';
 const FACEBOOK_PAGE =

@@ -64,7 +64,7 @@ async function startServer() {
           res.send(
             result.code.replace(
               'transport.connect(createHMRHandler(handleMessage));',
-              '/* HMR WebSocket disabled */'
+              'transport.send = async () => {}; /* HMR WebSocket disabled */'
             )
           );
           return;
