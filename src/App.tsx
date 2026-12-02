@@ -1,12 +1,17 @@
+import { ExternalLink } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { BookingSection } from './components/BookingSection';
 import { MindBodyExplorer } from './components/MindBodyExplorer';
+import { MobileBottomNav } from './components/MobileBottomNav';
 import { Navbar } from './components/Navbar';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import { PractitionerSection } from './components/PractitionerSection';
+import { PWAInstallButton } from './components/PWAInstallButton';
 import { ResilientImage } from './components/ResilientImage';
 import { ServicesSection } from './components/ServicesSection';
 import {
   Language,
+  PRACTITIONER_CONTACT,
   SERVICES,
   STUDIO_IMAGES,
   UI_COPY,
@@ -18,17 +23,25 @@ export default function App() {
     SERVICES[0].id
   );
   const [prefilledNote, setPrefilledNote] = useState<string>('');
+  const [activeMobileSection, setActiveMobileSection] = useState<
+    'top' | 'mind-body-check' | 'services' | 'booking'
+  >('top');
 
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
 
-  const scrollToBooking = () => {
-    const el = document.getElementById('booking');
+  const scrollToSection = (
+    id: 'top' | 'mind-body-check' | 'services' | 'booking'
+  ) => {
+    setActiveMobileSection(id);
+    const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     }
   };
+
+  const scrollToBooking = () => scrollToSection('booking');
 
   const handleSelectService = (serviceId: string) => {
     setSelectedServiceId(serviceId);
@@ -47,7 +60,7 @@ export default function App() {
 
       <main>
         {/* Hero Section */}
-        <section className="pt-10 pb-16 md:pt-16 md:pb-20">
+        <section className="pt-8 pb-14 md:pt-16 md:pb-20">
           <div className="max-w-[1200px] mx-auto px-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
               <div className="lg:col-span-6 flex flex-col justify-between py-2">
@@ -63,25 +76,26 @@ export default function App() {
                   </p>
                 </div>
 
-                <div className="mt-8 pt-6 flex flex-wrap items-center gap-4">
+                <div className="mt-8 pt-6 flex flex-wrap items-center gap-3">
                   <button
                     type="button"
                     onClick={scrollToBooking}
-                    className="px-6 py-3.5 text-sm font-medium text-white bg-[#2C4C3E] hover:bg-[#20382E] rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#2C4C3E]"
+                    className="min-h-[48px] px-6 py-3.5 text-sm font-medium text-white bg-[#2C4C3E] hover:bg-[#20382E] rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#2C4C3E]"
                   >
                     {UI_COPY.hero.primaryCta[lang]}
                   </button>
                   <a
                     href="#services"
-                    className="px-5 py-3.5 text-sm font-medium text-[#1A1E1B] border border-[#DFE3DD] bg-white hover:bg-[#EFF1EE] rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2C4C3E]"
+                    className="min-h-[48px] inline-flex items-center justify-center px-5 py-3.5 text-sm font-medium text-[#1A1E1B] border border-[#DFE3DD] bg-white hover:bg-[#EFF1EE] rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2C4C3E]"
                   >
                     {UI_COPY.hero.secondaryCta[lang]}
                   </a>
+                  <PWAInstallButton lang={lang} />
                 </div>
               </div>
 
               <div className="lg:col-span-6">
-                <div className="aspect-[16/10] lg:aspect-auto lg:h-full min-h-[320px] rounded-lg overflow-hidden border border-[#DFE3DD] bg-[#EFF1EE]">
+                <div className="aspect-[16/10] lg:aspect-auto lg:h-full min-h-[280px] rounded-lg overflow-hidden border border-[#DFE3DD] bg-[#EFF1EE]">
                   <ResilientImage
                     src={STUDIO_IMAGES.hero}
                     alt={UI_COPY.hero.imageAlt[lang]}
@@ -176,15 +190,55 @@ export default function App() {
         />
       </main>
 
-      {/* Quiet Footer */}
-      <footer className="border-t border-[#DFE3DD] bg-[#F7F8F6] py-12">
+      {/* Quiet Footer (extra bottom padding on mobile for MobileBottomNav clearance) */}
+      <footer className="border-t border-[#DFE3DD] bg-[#F7F8F6] pt-12 pb-24 md:pb-12">
         <div className="max-w-[1200px] mx-auto px-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-1.5">
-            <p className="font-display text-xl font-semibold text-[#1A1E1B]">
-              {UI_COPY.brandWordmark[lang]}
-            </p>
-            <p className="text-xs text-[#525A53]">
-              {UI_COPY.footer.locationLine[lang]}
+          <div className="space-y-2">
+            <div className="flex items-center gap-3">
+              <img
+                src="/pwa-192x192.png"
+                alt={UI_COPY.brandWordmark[lang]}
+                referrerPolicy="no-referrer"
+                className="w-10 h-10 rounded-lg object-cover border border-[#DFE3DD] shrink-0"
+              />
+              <div>
+                <p className="font-display text-xl font-semibold text-[#1A1E1B]">
+                  {UI_COPY.brandWordmark[lang]}
+                </p>
+                <p className="text-xs text-[#525A53]">
+                  {UI_COPY.footer.locationLine[lang]}
+                </p>
+              </div>
+            </div>
+            <p className="text-xs text-[#525A53] flex flex-wrap items-center gap-x-3 gap-y-1 tabular-nums">
+              <span>
+                {lang === 'mn' ? 'Данс: ' : '口座：'}
+                {PRACTITIONER_CONTACT.bankAccount}
+              </span>
+              <span aria-hidden="true">·</span>
+              <a
+                href={`tel:${PRACTITIONER_CONTACT.phone}`}
+                className="hover:text-[#1A1E1B]"
+              >
+                {PRACTITIONER_CONTACT.phone}
+              </a>
+              <span aria-hidden="true">·</span>
+              <a
+                href={`mailto:${PRACTITIONER_CONTACT.email}`}
+                className="hover:text-[#1A1E1B]"
+              >
+                {PRACTITIONER_CONTACT.email}
+              </a>
+              <span aria-hidden="true">·</span>
+              <a
+                href={PRACTITIONER_CONTACT.facebookPageUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[#2C4C3E] hover:underline"
+              >
+                <span>{PRACTITIONER_CONTACT.facebookPageLabel}</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
             </p>
             <p className="text-xs text-[#525A53]">
               {UI_COPY.footer.copyright[lang]}
@@ -196,16 +250,28 @@ export default function App() {
               aria-label="Footer navigation"
               className="flex flex-wrap items-center gap-5 text-xs font-medium text-[#525A53]"
             >
-              <a href="#methodology" className="hover:text-[#1A1E1B] whitespace-nowrap">
+              <a
+                href="#methodology"
+                className="hover:text-[#1A1E1B] whitespace-nowrap"
+              >
                 {UI_COPY.nav.approach[lang]}
               </a>
-              <a href="#mind-body-check" className="hover:text-[#1A1E1B] whitespace-nowrap">
+              <a
+                href="#mind-body-check"
+                className="hover:text-[#1A1E1B] whitespace-nowrap"
+              >
                 {UI_COPY.nav.selfCheck[lang]}
               </a>
-              <a href="#services" className="hover:text-[#1A1E1B] whitespace-nowrap">
+              <a
+                href="#services"
+                className="hover:text-[#1A1E1B] whitespace-nowrap"
+              >
                 {UI_COPY.nav.services[lang]}
               </a>
-              <a href="#practitioner" className="hover:text-[#1A1E1B] whitespace-nowrap">
+              <a
+                href="#practitioner"
+                className="hover:text-[#1A1E1B] whitespace-nowrap"
+              >
                 {UI_COPY.nav.practitioner[lang]}
               </a>
             </nav>
@@ -218,7 +284,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setLang('mn')}
-                  className={`px-2.5 py-1 text-xs font-medium rounded transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`min-h-[36px] px-2.5 py-1 text-xs font-medium rounded transition-colors cursor-pointer whitespace-nowrap ${
                     lang === 'mn'
                       ? 'bg-white text-[#1A1E1B] shadow-xs'
                       : 'text-[#525A53] hover:text-[#1A1E1B]'
@@ -229,7 +295,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setLang('ja')}
-                  className={`px-2.5 py-1 text-xs font-medium rounded transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`min-h-[36px] px-2.5 py-1 text-xs font-medium rounded transition-colors cursor-pointer whitespace-nowrap ${
                     lang === 'ja'
                       ? 'bg-white text-[#1A1E1B] shadow-xs'
                       : 'text-[#525A53] hover:text-[#1A1E1B]'
@@ -242,6 +308,13 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      <MobileBottomNav
+        lang={lang}
+        activeSection={activeMobileSection}
+        onNavigate={scrollToSection}
+      />
+      <OfflineIndicator lang={lang} />
     </div>
   );
 }

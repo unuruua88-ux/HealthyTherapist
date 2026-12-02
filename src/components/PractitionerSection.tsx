@@ -1,6 +1,8 @@
+import { ExternalLink, Mail, Phone } from 'lucide-react';
 import {
   CLIENT_OUTCOMES,
   Language,
+  PRACTITIONER_CONTACT,
   STUDIO_IMAGES,
   UI_COPY,
 } from '../data/practiceData';
@@ -51,7 +53,7 @@ export function PractitionerSection({ lang }: PractitionerSectionProps) {
               </div>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-[#DFE3DD]">
+            <div className="mt-8 pt-6 border-t border-[#DFE3DD] space-y-6">
               <ul className="space-y-2.5">
                 {UI_COPY.practitionerSection.credentials[lang].map((cred) => (
                   <li
@@ -68,6 +70,32 @@ export function PractitionerSection({ lang }: PractitionerSectionProps) {
                   </li>
                 ))}
               </ul>
+
+              <div className="pt-5 border-t border-[#DFE3DD] flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+                <a
+                  href={`tel:${PRACTITIONER_CONTACT.phone}`}
+                  className="inline-flex items-center gap-2 text-[#1A1E1B] hover:text-[#2C4C3E] min-h-[44px] tabular-nums"
+                >
+                  <Phone className="w-4 h-4 text-[#2C4C3E] shrink-0" />
+                  <span>{PRACTITIONER_CONTACT.phone}</span>
+                </a>
+                <a
+                  href={`mailto:${PRACTITIONER_CONTACT.email}`}
+                  className="inline-flex items-center gap-2 text-[#1A1E1B] hover:text-[#2C4C3E] min-h-[44px]"
+                >
+                  <Mail className="w-4 h-4 text-[#2C4C3E] shrink-0" />
+                  <span>{PRACTITIONER_CONTACT.email}</span>
+                </a>
+                <a
+                  href={PRACTITIONER_CONTACT.facebookPageUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[#2C4C3E] font-medium hover:underline min-h-[44px]"
+                >
+                  <span>{PRACTITIONER_CONTACT.facebookPageLabel}</span>
+                  <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                </a>
+              </div>
             </div>
           </div>
         </div>

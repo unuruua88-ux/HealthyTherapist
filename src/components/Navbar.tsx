@@ -19,7 +19,7 @@ export function Navbar({ lang, onBookClick }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 bg-[#F7F8F6]/95 backdrop-blur-sm border-b border-[#DFE3DD]">
-      <div className="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
+      <div className="max-w-[1200px] mx-auto px-6 h-12 md:h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Single text element wordmark */}
         <a
           href="#top"

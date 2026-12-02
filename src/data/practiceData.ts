@@ -40,10 +40,19 @@ export interface ClientOutcome {
 
 export interface TimeSlotDay {
   id: string;
+  isoDate: string;
   dateLabel: Record<Language, string>;
   weekdayLabel: Record<Language, string>;
   slots: string[];
 }
+
+export const PRACTITIONER_CONTACT = {
+  bankAccount: '5561237264',
+  phone: '08057848886',
+  email: 'Unuruu.a88@gmail.com',
+  facebookPageUrl: 'https://www.facebook.com/search/top?q=eternal%20knowledge',
+  facebookPageLabel: 'Eternal Knowledge (Facebook)',
+};
 
 export const STUDIO_IMAGES = {
   hero: '/src/assets/images/hero_mind_body_studio_1796218145605.jpg',
@@ -601,24 +610,28 @@ export const CLIENT_OUTCOMES: ClientOutcome[] = [
 export const UPCOMING_DAYS: TimeSlotDay[] = [
   {
     id: 'day-1',
+    isoDate: '2026-12-04',
     dateLabel: { mn: '12 сарын 4', ja: '12月4日' },
     weekdayLabel: { mn: 'Баасан', ja: '金' },
     slots: ['10:30', '14:00', '17:30'],
   },
   {
     id: 'day-2',
+    isoDate: '2026-12-05',
     dateLabel: { mn: '12 сарын 5', ja: '12月5日' },
     weekdayLabel: { mn: 'Бямба', ja: '土' },
     slots: ['10:00', '13:30', '16:30'],
   },
   {
     id: 'day-3',
+    isoDate: '2026-12-07',
     dateLabel: { mn: '12 сарын 7', ja: '12月7日' },
     weekdayLabel: { mn: 'Даваа', ja: '月' },
     slots: ['11:00', '15:00', '18:30'],
   },
   {
     id: 'day-4',
+    isoDate: '2026-12-09',
     dateLabel: { mn: '12 сарын 9', ja: '12月9日' },
     weekdayLabel: { mn: 'Лхагва', ja: '水' },
     slots: ['10:30', '14:00', '18:00'],
