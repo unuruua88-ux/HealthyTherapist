@@ -91,9 +91,11 @@ export const PRACTITIONER_CONTACT = {
 
 export const STUDIO_IMAGES = {
   hero: '/src/assets/images/hero_mind_body_studio_1796218145605.jpg',
-  bodywork: '/src/assets/images/therapy_bodywork_user_1796290156155.jpg',
+  bodywork: '/src/assets/images/therapy_bodywork_refined_1796293496562.jpg',
   counseling: '/src/assets/images/psychology_counseling_space_1796218147155.jpg',
-  portrait: '/src/assets/images/practitioner_portrait_user_1796290156348.jpg',
+  portrait: '/src/assets/images/practitioner_portrait_refined_1796293492371.jpg',
+  diploma: '/src/assets/images/yumeiho_diploma_cabinet_1796293495805.jpg',
+  qrCode: '/assets/aistudio/IMG_9494_b240ae40.jpg',
 };
 
 export const UI_COPY = {
@@ -365,6 +367,43 @@ export const UI_COPY = {
       mn: 'Уулзалтын дараах бодит өөрчлөлтүүд',
       ja: 'セッションを受けられた方の変化',
       en: 'Client Experiences & Shifts',
+    },
+    certification: {
+      kicker: {
+        mn: 'Олон улсад баталгаажсан мэргэжлийн эрх',
+        ja: '国際認定資格・公式認証',
+        en: 'Internationally Certified Qualification',
+      },
+      title: {
+        mn: 'Yumeiho Therapy 2-р зэргийн диплом ба QR баталгаажуулалт',
+        ja: 'Yumeiho Therapy 認定証（中級・2段）＆ QR認証',
+        en: 'Yumeiho Therapy Grade 2 Diploma & QR Verification',
+      },
+      description: {
+        mn: 'Япон улсын Олон улсын урьдчилан сэргийлэх анагаах ухааны хүрээлэн (International Institute of Preventive Medicine Practice) болон "Увдист Мутар" сургалтын төвөөс олгосон гүнзгийрүүлсэн шатны диплом. Олон улсад бие даан үзлэг оношлогоо хийж, бариа засал хийх эрхтэйг доорх QR кодоор шууд баталгаажуулан шалгах боломжтой.',
+        ja: '国際予防医学実践研究所（代表・北見俊治）および認定研修機関より授与された、湧命法（Yumeiho Therapy）中級・2段の公式認定証です。国際的に検査・診断および手技施術を行う資格を保有していることは、下記のQRコードよりご確認いただけます。',
+        en: 'Official Grade 2 Yumeiho Therapy diploma issued by the International Institute of Preventive Medicine Practice (Director: Kitami Toshiharu) and the Uvdist Mutar Training Center (Oct 27, 2021). Scan the QR code to verify authorization to perform examination, diagnostics, and Yumeiho bodywork internationally.',
+      },
+      diplomaAlt: {
+        mn: 'Шилэн хоргонд байрлуулсан Yumeiho Therapy 2-р зэргийн олон улсын диплом',
+        ja: 'ガラスケースに収められたYumeiho Therapy 2段の認定証',
+        en: 'Yumeiho Therapy Grade 2 international diploma displayed in a cedar glass cabinet',
+      },
+      qrAlt: {
+        mn: 'Олон улсад бариа засал, үзлэг оношлогоо хийх эрхийг баталгаажуулах QR код',
+        ja: '国際認定資格・施術および診断権限を確認するQRコード',
+        en: 'Verification QR code confirming international Yumeiho Therapy & diagnostic authorization',
+      },
+      qrCaptionTitle: {
+        mn: 'QR код уншуулж эрхийг шалгах',
+        ja: 'QRコードで資格・認定を確認',
+        en: 'Scan QR Code to Verify License',
+      },
+      qrDetails: {
+        mn: 'Регистр №: II88080800 · Огноо: 2021.10.27 · Олон улсад үзлэг оношлогоо, бариа засал хийх эрх',
+        ja: '登録番号：II88080800 · 認定日：2021年10月27日 · 国際施術・診断資格',
+        en: 'Reg. No: II88080800 · Issued: 2021-10-27 · International Practice & Diagnostic Authorization',
+      },
     },
   },
   booking: {

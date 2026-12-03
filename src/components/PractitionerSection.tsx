@@ -115,6 +115,53 @@ export function PractitionerSection({ lang }: PractitionerSectionProps) {
           </div>
         </div>
 
+        {/* Diploma in Glass Cabinet & International QR Verification */}
+        <div className="mt-16 pt-16 border-t border-[#DFE3DD]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <div className="lg:col-span-7">
+              <div className="aspect-[4/3] lg:aspect-auto lg:h-full rounded-lg overflow-hidden border border-[#DFE3DD] bg-[#EFF1EE]">
+                <ResilientImage
+                  src={STUDIO_IMAGES.diploma}
+                  alt={UI_COPY.practitionerSection.certification.diplomaAlt[lang]}
+                  fallbackTitle={UI_COPY.practitionerSection.certification.title[lang]}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 bg-white border border-[#DFE3DD] rounded-lg p-6 md:p-7 flex flex-col justify-between gap-6">
+              <div>
+                <p className="text-xs font-medium tracking-wide text-[#2C4C3E] mb-2.5">
+                  {UI_COPY.practitionerSection.certification.kicker[lang]}
+                </p>
+                <h3 className="font-display text-2xl md:text-3xl font-semibold text-[#1A1E1B] leading-snug">
+                  {UI_COPY.practitionerSection.certification.title[lang]}
+                </h3>
+                <p className="mt-4 text-sm text-[#525A53] leading-relaxed">
+                  {UI_COPY.practitionerSection.certification.description[lang]}
+                </p>
+              </div>
+
+              <div className="pt-5 border-t border-[#DFE3DD] flex items-center gap-4">
+                <img
+                  src={STUDIO_IMAGES.qrCode}
+                  alt={UI_COPY.practitionerSection.certification.qrAlt[lang]}
+                  referrerPolicy="no-referrer"
+                  className="w-28 h-28 sm:w-32 sm:h-32 rounded-md border border-[#DFE3DD] bg-white p-1.5 object-contain shrink-0"
+                />
+                <div className="space-y-1.5 min-w-0">
+                  <p className="text-sm font-semibold text-[#1A1E1B]">
+                    {UI_COPY.practitionerSection.certification.qrCaptionTitle[lang]}
+                  </p>
+                  <p className="text-xs text-[#525A53] leading-relaxed tabular-nums">
+                    {UI_COPY.practitionerSection.certification.qrDetails[lang]}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* Adjacent Client Outcome Stories */}
         <div className="mt-20 pt-16 border-t border-[#DFE3DD]">
           <div className="max-w-2xl mb-10">
