@@ -15,8 +15,8 @@ export default defineConfig(() => {
         includeAssets: ['apple-touch-icon.png', 'icon.svg'],
         manifest: {
           id: '/',
-          name: 'Сонжоо · Бие, сэтгэлийн амар амгаланг өдөр бүр мэдэрнэ.',
-          short_name: 'Сонжоо',
+          name: 'Бие, сэтгэлийн амар амгаланг өдөр бүр мэдэрнэ.',
+          short_name: 'Амар амгалан',
           description:
             'Өөрийгөө таньж, бие ба сэтгэлийн амар амгалан, аз жаргалаа мэдрэх сонжоо.',
           theme_color: '#2C4839',
