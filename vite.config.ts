@@ -15,12 +15,13 @@ export default defineConfig(() => {
         includeAssets: ['apple-touch-icon.png', 'icon.svg'],
         manifest: {
           id: '/',
-          name: 'Өнөр · Бие Сэтгэлийн Орон Зай',
-          short_name: 'Өнөр Сэтгэл',
+          name: 'Сонжоо · Өөрийгөө таньж, бие, сэтгэлийн амар амгаланг мэдэр.',
+          short_name: 'Сонжоо',
           description:
-            'Япон улсад амьдарч буй сэтгэлзүйч, бариа засалч Өнөржаргалын бие ба сэтгэлийг нэгтгэх ганцаарчилсан зөвлөгөө, сэргээх заслын апп.',
+            'Өөрийгөө таньж, бие ба сэтгэлийн амар амгалан, аз жаргалаа мэдрэх сонжоо.',
           theme_color: '#2C4839',
           background_color: '#F7F8F6',
+          lang: 'mn',
           display: 'standalone',
           orientation: 'portrait-primary',
           start_url: '/',
