@@ -99,7 +99,7 @@ export const STUDIO_IMAGES = {
 
 export const UI_COPY = {
   brandWordmark: {
-    mn: 'Бие, Сэтгэлийн амар амгаланг өдөр бүр мэдэрнэ.',
+    mn: 'Өөрийгөө таньж, аз жаргалыг мэдрэх Сонжоо.',
     ja: 'オノル · 心身調和室',
     en: 'Unur · Mind & Body',
   },
@@ -243,17 +243,17 @@ export const UI_COPY = {
   },
   explorer: {
     kicker: {
-      mn: 'Бие сэтгэлийн холбоос',
+      mn: 'Өөрийгөө таних сонжоо',
       ja: '心と身体のセルフチェック',
       en: 'Mind-Body Self-Check',
     },
     title: {
-      mn: 'Таны бие яг одоо юу өгүүлж байна вэ?',
+      mn: 'Өнөөдөр таны сэтгэл, бие юу хэлж байна вэ?',
       ja: 'いま、身体はどのようなサインを出していますか？',
       en: 'What is your body trying to tell you right now?',
     },
     subtitle: {
-      mn: 'Доорх мэдрэмжүүдээс өөрт ойр байгааг сонгон сэтгэлзүй ба бариа заслын уялдааг харна уу.',
+      mn: 'Өөрт ойр байгаа мэдрэмжээ сонгоод, сэтгэл ба биеийнхээ холбоог таньж, танд тохирох үйлчилгээг олоорой.',
       ja: '気になる身体の状態を選ぶと、心理的背景と推奨ケアの流れをご確認いただけます。',
       en: 'Select the physical sensation closest to how you feel today to explore its emotional link and tailored care.',
     },
