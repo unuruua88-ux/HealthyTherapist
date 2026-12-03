@@ -22,7 +22,7 @@ export function Navbar({ lang, onLanguageChange, onBookClick }: NavbarProps) {
         {/* Zone 1: Single text element wordmark */}
         <a
           href="#top"
-          className="font-display text-2xl font-semibold tracking-tight text-[#1A1E1B] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2C4C3E] rounded-sm"
+          className="max-w-[150px] md:max-w-[250px] font-display text-sm md:text-base font-semibold leading-tight tracking-tight text-[#1A1E1B] whitespace-normal shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2C4C3E] rounded-sm"
         >
           {UI_COPY.brandWordmark[lang]}
         </a>

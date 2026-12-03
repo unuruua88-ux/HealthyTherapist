@@ -35,7 +35,7 @@ export function SplashScreen({ lang }: SplashScreenProps) {
           alt=""
           className="h-16 w-16 rounded-2xl border border-[#DFE3DD] shadow-sm"
         />
-        <span className="font-display text-2xl font-semibold tracking-tight text-[#1A1E1B]">
+        <span className="max-w-[300px] text-center font-display text-xl font-semibold leading-tight tracking-tight text-[#1A1E1B]">
           {UI_COPY.brandWordmark[lang]}
         </span>
         <span className="h-1 w-10 overflow-hidden rounded-full bg-[#DFE3DD]">
