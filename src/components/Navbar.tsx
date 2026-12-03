@@ -30,7 +30,13 @@ export function Navbar({ lang, onBookClick }: NavbarProps) {
 
         {/* Zone 2: 4 clean single-line text links */}
         <nav
-          aria-label="Primary navigation"
+          aria-label={
+            lang === 'mn'
+              ? 'Үндсэн цэс'
+              : lang === 'ja'
+              ? 'メインナビゲーション'
+              : 'Primary navigation'
+          }
           className="hidden md:flex items-center gap-7 text-sm font-medium text-[#525A53]"
         >
           {navItems.map((item) => (
@@ -57,7 +63,19 @@ export function Navbar({ lang, onBookClick }: NavbarProps) {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            aria-label={
+              mobileOpen
+                ? lang === 'mn'
+                  ? 'Цэс хаах'
+                  : lang === 'ja'
+                  ? 'メニューを閉じる'
+                  : 'Close menu'
+                : lang === 'mn'
+                ? 'Цэс нээх'
+                : lang === 'ja'
+                ? 'メニューを開く'
+                : 'Open menu'
+            }
             aria-expanded={mobileOpen}
             className="md:hidden inline-flex items-center justify-center w-11 h-11 text-[#1A1E1B] border border-[#DFE3DD] rounded-md bg-white hover:bg-[#EFF1EE] transition-colors cursor-pointer"
           >

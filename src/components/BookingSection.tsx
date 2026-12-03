@@ -53,6 +53,211 @@ interface BookingSectionProps {
 
 const STORAGE_KEY = 'unur_mind_body_bookings_v1';
 
+const BOOKING_STRINGS = {
+  minUnit: { mn: 'мин', ja: '分', en: 'min' },
+  calendarReadError: {
+    mn: 'Google Calendar уншихад алдаа гарлаа.',
+    ja: 'Googleカレンダーの読み込みに失敗しました。',
+    en: 'Failed to load Google Calendar events.',
+  },
+  calendarLoginError: {
+    mn: 'Google бүртгэлээр нэвтрэхэд алдаа гарлаа.',
+    ja: 'Googleアカウントでのログインに失敗しました。',
+    en: 'Failed to sign in with Google.',
+  },
+  calendarWriteError: {
+    mn: 'Google Calendar-т бүртгэхэд алдаа гарлаа.',
+    ja: 'Googleカレンダーへの登録に失敗しました。',
+    en: 'Failed to create the Google Calendar event.',
+  },
+  payloadService: { mn: 'Үйлчилгээ', ja: 'コース', en: 'Program' },
+  payloadFormat: { mn: 'Хэлбэр', ja: '受講形式', en: 'Format' },
+  payloadClient: { mn: 'Үйлчлүүлэгч', ja: 'お名前', en: 'Client' },
+  payloadContact: { mn: 'Холбоо барих', ja: 'ご連絡先', en: 'Contact' },
+  payloadNotes: { mn: 'Тэмдэглэл', ja: 'メモ', en: 'Notes' },
+  payloadPaymentHeading: {
+    mn: '--- Төлбөр ба Холбоо барих ---',
+    ja: '--- お振込・ご連絡先 ---',
+    en: '--- Payment & Contact ---',
+  },
+  payloadMnAccount: {
+    mn: 'Монгол данс',
+    ja: 'モンゴル口座',
+    en: 'Mongolian Account',
+  },
+  payloadJpAccount: {
+    mn: 'Япон данс',
+    ja: '日本口座',
+    en: 'Japanese Account',
+  },
+  payloadPhone: { mn: 'Утас', ja: '電話', en: 'Phone' },
+  payloadEmail: { mn: 'Имэйл', ja: 'メール', en: 'Email' },
+  payloadLocationInPerson: {
+    mn: 'Япон улс · Өнөржаргал урлан',
+    ja: '日本国内 · オノルスタジオ',
+    en: 'Japan · Unur Studio',
+  },
+  payloadLocationOnline: {
+    mn: 'Онлайн видео уулзалт',
+    ja: 'オンラインビデオ通話',
+    en: 'Online Video Call',
+  },
+  testEmailSentFallback: {
+    mn: `${PRACTITIONER_CONTACT.email} хаяг руу тестийн имэйл илгээгдлээ.`,
+    ja: `${PRACTITIONER_CONTACT.email} 宛にテストメールを送信しました。`,
+    en: `Test email sent to ${PRACTITIONER_CONTACT.email}.`,
+  },
+  testEmailErrorFallback: {
+    mn: 'Тест имэйл илгээхэд алдаа гарлаа. RESEND_API_KEY тохируулсан эсэхээ шалгана уу.',
+    ja: 'テストメール送信に失敗しました。RESEND_API_KEY の設定をご確認ください。',
+    en: 'Could not send test email. Please check that RESEND_API_KEY is configured.',
+  },
+  serverUnreachable: {
+    mn: 'Сервертэй холбогдож чадсангүй.',
+    ja: 'サーバーに接続できませんでした。',
+    en: 'Could not connect to the server.',
+  },
+  bookingEmailSentFallback: {
+    mn: `${PRACTITIONER_CONTACT.email} хаяг руу мэдэгдэл илгээгдлээ.`,
+    ja: `${PRACTITIONER_CONTACT.email} 宛に通知メールを送信しました。`,
+    en: `Notification email sent to ${PRACTITIONER_CONTACT.email}.`,
+  },
+  bookingEmailErrorFallback: {
+    mn: 'Имэйл мэдэгдэл илгээгдсэнгүй. Та дээрх утас эсвэл Google Calendar-аар баталгаажуулж болно.',
+    ja: '通知メールを送信できませんでした。お電話またはGoogleカレンダーでご確認ください。',
+    en: 'Email notification could not be sent. You may confirm via phone or Google Calendar.',
+  },
+  bookingEmailServerError: {
+    mn: 'Имэйл сервертэй холбогдож чадсангүй.',
+    ja: 'メールサーバーに接続できませんでした。',
+    en: 'Could not connect to the email server.',
+  },
+  paymentSectionHeading: {
+    mn: 'Төлбөрийн данс ба Шууд холбогдох',
+    ja: 'お振込口座・直接のご連絡先',
+    en: 'Bank Transfer & Direct Contact',
+  },
+  mongolianAccountLabel: {
+    mn: 'Монгол данс',
+    ja: 'モンゴル口座',
+    en: 'Mongolian Account',
+  },
+  japanAccountLabel: {
+    mn: 'Япон данс',
+    ja: '日本口座（ゆうちょ銀行）',
+    en: 'Japanese Account',
+  },
+  holderPrefix: {
+    mn: 'Нэр: ',
+    ja: '名前：',
+    en: 'Name: ',
+  },
+  copiedShort: { mn: 'Хуулагдлаа', ja: 'コピー済み', en: 'Copied' },
+  copiedCompact: { mn: 'Хуулагдлаа', ja: '済み', en: 'Copied' },
+  copyShort: { mn: 'Хуулах', ja: 'コピー', en: 'Copy' },
+  copyAccountBtn: {
+    mn: 'Хуулах',
+    ja: 'コピー',
+    en: 'Copy',
+  },
+  phonePrefix: { mn: 'Утас: ', ja: '電話：', en: 'Phone: ' },
+  emailPrefix: { mn: 'Имэйл: ', ja: 'メール：', en: 'Email: ' },
+  sendingTestEmail: {
+    mn: 'Тест мэйл илгээж байна...',
+    ja: 'テストメール送信中...',
+    en: 'Sending test email...',
+  },
+  sendTestEmail: {
+    mn: 'Resend тест мэйл илгээх',
+    ja: 'Resendテストメールを送信',
+    en: 'Send Resend Test Email',
+  },
+  signOut: { mn: 'Гарах', ja: 'ログアウト', en: 'Sign out' },
+  calendarConnectDesc: {
+    mn: 'Google Calendar-аа холбосноор хуваарь шалгах болон захиалсан цагаа календарьтаа шууд бүртгэх боломжтой.',
+    ja: 'Googleカレンダーと連携すると、予定の確認や予約の直接登録ができます。',
+    en: 'Connect Google Calendar to view your upcoming schedule and add your booked session directly.',
+  },
+  connecting: {
+    mn: 'Холбож байна...',
+    ja: '接続中...',
+    en: 'Connecting...',
+  },
+  refresh: { mn: 'Шинэчлэх', ja: '更新', en: 'Refresh' },
+  loadingEvents: {
+    mn: 'Хуваарь ачаалж байна...',
+    ja: '予定を読み込み中...',
+    en: 'Loading schedule...',
+  },
+  noEvents: {
+    mn: 'Ойрын хугацаанд бүртгэгдсэн цаг алга.',
+    ja: '直近の予定はありません。',
+    en: 'No upcoming events scheduled.',
+  },
+  confirmedMnAccountLabel: {
+    mn: 'Монгол данс',
+    ja: 'モンゴル口座',
+    en: 'Mongolian Account',
+  },
+  confirmedJpAccountLabel: {
+    mn: 'Япон данс',
+    ja: '日本口座',
+    en: 'Japanese Account',
+  },
+  phoneEmailLabel: {
+    mn: 'Утас · Имэйл',
+    ja: '電話・メール',
+    en: 'Phone · Email',
+  },
+  sendingBookingEmail: {
+    mn: 'Имэйл мэдэгдэл илгээж байна...',
+    ja: 'メール通知を送信中...',
+    en: 'Sending email notification...',
+  },
+  viewInCalendar: {
+    mn: 'Google Calendar дээр харах',
+    ja: 'Googleカレンダーで確認',
+    en: 'View in Google Calendar',
+  },
+  addToCalendarDirect: {
+    mn: 'Google Calendar-т шууд бүртгэх',
+    ja: 'Googleカレンダーに直接登録',
+    en: 'Add Directly to Google Calendar',
+  },
+  signInToCalendar: {
+    mn: 'Google-ээр нэвтэрч календарьт бүртгэх',
+    ja: 'Googleログインしてカレンダー登録',
+    en: 'Sign In with Google to Add Event',
+  },
+  openCalendarLink: {
+    mn: 'Google Calendar линкээр нэмэх',
+    ja: 'Googleカレンダーで開く',
+    en: 'Open Google Calendar Template',
+  },
+  paymentReminderPrefix: {
+    mn: 'Төлбөр шилжүүлэх данс:',
+    ja: 'お振込先口座：',
+    en: 'Bank transfer account:',
+  },
+  modalTitle: {
+    mn: 'Google Calendar дээр үйл явдал үүсгэх үү?',
+    ja: 'Googleカレンダーに予定を登録しますか？',
+    en: 'Add this session to Google Calendar?',
+  },
+  modalDesc: {
+    mn: 'Дараах мэдээллийг таны Google Calendar дээр нэмж, оролцогч руу урилга илгээнэ:',
+    ja: '以下の内容でGoogleカレンダーに新しい予定を作成します：',
+    en: 'The following appointment details will be added to your Google Calendar:',
+  },
+  modalCancel: { mn: 'Цуцлах', ja: 'キャンセル', en: 'Cancel' },
+  modalAdding: { mn: 'Бүртгэж байна...', ja: '登録中...', en: 'Adding...' },
+  modalConfirm: {
+    mn: 'Баталгаажуулж нэмэх',
+    ja: '確認して登録する',
+    en: 'Confirm & Add',
+  },
+};
+
 export function BookingSection({
   lang,
   selectedServiceId,
@@ -76,7 +281,7 @@ export function BookingSection({
   }>({});
   const [confirmedBooking, setConfirmedBooking] =
     useState<BookingRecord | null>(null);
-  const [copiedBank, setCopiedBank] = useState(false);
+  const [copiedAccount, setCopiedAccount] = useState<'mn' | 'jp' | null>(null);
 
   // Google Calendar auth & event state
   const [needsAuth, setNeedsAuth] = useState(true);
@@ -147,7 +352,7 @@ export function BookingSection({
       setCalendarError(
         err instanceof Error
           ? err.message
-          : 'Google Calendar уншихад алдаа гарлаа.'
+          : BOOKING_STRINGS.calendarReadError[lang]
       );
     } finally {
       setLoadingEvents(false);
@@ -166,7 +371,7 @@ export function BookingSection({
       setCalendarError(
         err instanceof Error
           ? err.message
-          : 'Google бүртгэлээр нэвтрэхэд алдаа гарлаа.'
+          : BOOKING_STRINGS.calendarLoginError[lang]
       );
     } finally {
       setIsLoggingIn(false);
@@ -193,11 +398,11 @@ export function BookingSection({
     }
   };
 
-  const handleCopyBank = async () => {
+  const handleCopyAccount = async (target: 'mn' | 'jp', text: string) => {
     try {
-      await navigator.clipboard.writeText(PRACTITIONER_CONTACT.bankAccount);
-      setCopiedBank(true);
-      setTimeout(() => setCopiedBank(false), 2000);
+      await navigator.clipboard.writeText(text);
+      setCopiedAccount(target);
+      setTimeout(() => setCopiedAccount(null), 2000);
     } catch {
       // Fallback ignored if clipboard blocked
     }
@@ -213,32 +418,38 @@ export function BookingSection({
       record.format === 'in_person'
         ? UI_COPY.booking.formatInPerson[lang]
         : UI_COPY.booking.formatOnline[lang];
+    const priceSummary = srv.mntPriceLabel
+      ? `¥${srv.priceJpy.toLocaleString('en-US')} / ${srv.mntPriceLabel[lang]}`
+      : `¥${srv.priceJpy.toLocaleString('en-US')}`;
 
     const descriptionLines = [
-      `Үйлчилгээ: ${srv.title[lang]} (${srv.durationMinutes} мин · ¥${srv.priceJpy.toLocaleString('en-US')})`,
-      `Хэлбэр: ${formatText}`,
-      `Үйлчлүүлэгч: ${record.name}`,
-      `Холбоо барих: ${record.contact}`,
-      record.notes ? `Тэмдэглэл: ${record.notes}` : '',
+      `${BOOKING_STRINGS.payloadService[lang]}: ${srv.title[lang]} (${srv.durationMinutes} ${BOOKING_STRINGS.minUnit[lang]} · ${priceSummary})`,
+      `${BOOKING_STRINGS.payloadFormat[lang]}: ${formatText}`,
+      `${BOOKING_STRINGS.payloadClient[lang]}: ${record.name}`,
+      `${BOOKING_STRINGS.payloadContact[lang]}: ${record.contact}`,
+      record.notes
+        ? `${BOOKING_STRINGS.payloadNotes[lang]}: ${record.notes}`
+        : '',
       '',
-      '--- Төлбөр ба Холбоо барих ---',
-      `Дансны дугаар: ${PRACTITIONER_CONTACT.bankAccount}`,
-      `Утас: ${PRACTITIONER_CONTACT.phone}`,
-      `Имэйл: ${PRACTITIONER_CONTACT.email}`,
+      BOOKING_STRINGS.payloadPaymentHeading[lang],
+      `${BOOKING_STRINGS.payloadMnAccount[lang]}: ${PRACTITIONER_CONTACT.mongolianAccount}`,
+      `${BOOKING_STRINGS.payloadJpAccount[lang]}: ${PRACTITIONER_CONTACT.japanAccountNumber} (${PRACTITIONER_CONTACT.japanBankName[lang]} · ${PRACTITIONER_CONTACT.japanAccountHolder[lang]})`,
+      `${BOOKING_STRINGS.payloadPhone[lang]}: ${PRACTITIONER_CONTACT.phone}`,
+      `${BOOKING_STRINGS.payloadEmail[lang]}: ${PRACTITIONER_CONTACT.email}`,
       `Facebook: ${PRACTITIONER_CONTACT.facebookPageUrl}`,
     ]
       .filter(Boolean)
       .join('\n');
 
     return {
-      summary: `Өнөр · Бие Сэтгэл — ${srv.title[lang]} (${record.name})`,
+      summary: `${UI_COPY.brandWordmark[lang]} — ${srv.title[lang]} (${record.name})`,
       isoDate: dayObj.isoDate,
       startTime: record.timeSlot,
       durationMinutes: srv.durationMinutes,
       location:
         record.format === 'in_person'
-          ? 'Япон улс · Өнөржаргал урлан'
-          : 'Онлайн видео уулзалт',
+          ? BOOKING_STRINGS.payloadLocationInPerson[lang]
+          : BOOKING_STRINGS.payloadLocationOnline[lang],
       description: descriptionLines,
       attendeeEmails: [PRACTITIONER_CONTACT.email, record.contact],
     };
@@ -282,7 +493,7 @@ export function BookingSection({
       setCalendarError(
         err instanceof Error
           ? err.message
-          : 'Google Calendar-т бүртгэхэд алдаа гарлаа.'
+          : BOOKING_STRINGS.calendarWriteError[lang]
       );
     } finally {
       setIsSyncingEvent(false);
@@ -295,7 +506,7 @@ export function BookingSection({
       const response = await fetch('/api/send-booking', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'test' }),
+        body: JSON.stringify({ type: 'test', lang }),
       });
       const data = (await response.json().catch(() => ({}))) as {
         ok?: boolean;
@@ -305,21 +516,19 @@ export function BookingSection({
         setTestEmailStatus({
           state: 'sent',
           message:
-            data.message ||
-            `${PRACTITIONER_CONTACT.email} хаяг руу тестийн имэйл илгээгдлээ.`,
+            data.message || BOOKING_STRINGS.testEmailSentFallback[lang],
         });
       } else {
         setTestEmailStatus({
           state: 'error',
           message:
-            data.message ||
-            'Тест имэйл илгээхэд алдаа гарлаа. RESEND_API_KEY тохируулсан эсэхээ шалгана уу.',
+            data.message || BOOKING_STRINGS.testEmailErrorFallback[lang],
         });
       }
     } catch {
       setTestEmailStatus({
         state: 'error',
-        message: 'Сервертэй холбогдож чадсангүй.',
+        message: BOOKING_STRINGS.serverUnreachable[lang],
       });
     }
   };
@@ -388,11 +597,13 @@ export function BookingSection({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           type: 'booking',
+          lang,
           name: trimmedName,
           contact: trimmedContact,
           serviceTitle: activeService.title[lang],
           durationMinutes: activeService.durationMinutes,
           priceJpy: activeService.priceJpy,
+          mntPriceLabel: activeService.mntPriceLabel?.[lang],
           dateLabel: activeDay.dateLabel[lang],
           timeSlot: selectedTime,
           formatLabel:
@@ -410,21 +621,19 @@ export function BookingSection({
         setBookingEmailStatus({
           state: 'sent',
           message:
-            data.message ||
-            `${PRACTITIONER_CONTACT.email} хаяг руу мэдэгдэл илгээгдлээ.`,
+            data.message || BOOKING_STRINGS.bookingEmailSentFallback[lang],
         });
       } else {
         setBookingEmailStatus({
           state: 'error',
           message:
-            data.message ||
-            'Имэйл мэдэгдэл илгээгдсэнгүй. Та дээрх утас эсвэл Google Calendar-аар баталгаажуулж болно.',
+            data.message || BOOKING_STRINGS.bookingEmailErrorFallback[lang],
         });
       }
     } catch {
       setBookingEmailStatus({
         state: 'error',
-        message: 'Имэйл сервертэй холбогдож чадсангүй.',
+        message: BOOKING_STRINGS.bookingEmailServerError[lang],
       });
     }
   };
@@ -553,36 +762,95 @@ export function BookingSection({
               )}
             </div>
 
+            {/* Working Hours */}
+            <div className="pt-5 border-t border-[#DFE3DD] space-y-1.5 text-xs text-[#525A53]">
+              <p className="font-semibold text-[#1A1E1B]">
+                {PRACTITIONER_CONTACT.workingHours.title[lang]} ·{' '}
+                <span className="text-[#2C4C3E]">
+                  {PRACTITIONER_CONTACT.workingHours.days[lang]}
+                </span>
+              </p>
+              <p className="tabular-nums">
+                {PRACTITIONER_CONTACT.workingHours.summer[lang]}
+              </p>
+              <p className="tabular-nums">
+                {PRACTITIONER_CONTACT.workingHours.autumn[lang]}
+              </p>
+            </div>
+
             {/* Bank Account & Direct Contact Details */}
             <div className="pt-5 border-t border-[#DFE3DD] space-y-3">
               <p className="text-xs font-semibold text-[#2C4C3E]">
-                {lang === 'mn'
-                  ? 'Төлбөрийн данс ба Шууд холбогдох'
-                  : 'お振込口座・直接のご連絡先'}
+                {BOOKING_STRINGS.paymentSectionHeading[lang]}
               </p>
               <div className="flex items-center justify-between gap-3 py-2 border-b border-[#DFE3DD]/70">
-                <div>
+                <div className="min-w-0">
                   <span className="block text-xs text-[#525A53]">
-                    {lang === 'mn' ? 'Дансны дугаар' : '口座番号'}
+                    {BOOKING_STRINGS.mongolianAccountLabel[lang]}
                   </span>
-                  <span className="text-base font-semibold text-[#1A1E1B] tabular-nums">
-                    {PRACTITIONER_CONTACT.bankAccount}
+                  <span className="text-sm sm:text-base font-semibold text-[#1A1E1B] tabular-nums break-all">
+                    {PRACTITIONER_CONTACT.mongolianAccount}
                   </span>
                 </div>
                 <button
                   type="button"
-                  onClick={handleCopyBank}
-                  className="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#1A1E1B] bg-[#EFF1EE] hover:bg-[#DFE3DD] rounded-md transition-colors cursor-pointer whitespace-nowrap"
+                  onClick={() =>
+                    void handleCopyAccount(
+                      'mn',
+                      PRACTITIONER_CONTACT.mongolianAccount
+                    )
+                  }
+                  className="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#1A1E1B] bg-[#EFF1EE] hover:bg-[#DFE3DD] rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
-                  {copiedBank ? (
+                  {copiedAccount === 'mn' ? (
                     <>
                       <Check className="w-3.5 h-3.5 text-[#2C4C3E]" />
-                      <span>{lang === 'mn' ? 'Хуулагдлаа' : 'コピー済み'}</span>
+                      <span>{BOOKING_STRINGS.copiedShort[lang]}</span>
                     </>
                   ) : (
                     <>
                       <Copy className="w-3.5 h-3.5" />
-                      <span>{lang === 'mn' ? 'Хуулах' : 'コピー'}</span>
+                      <span>{BOOKING_STRINGS.copyShort[lang]}</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
+              <div className="flex items-start justify-between gap-3 py-2 border-b border-[#DFE3DD]/70">
+                <div className="min-w-0 space-y-0.5">
+                  <span className="block text-xs text-[#525A53]">
+                    {BOOKING_STRINGS.japanAccountLabel[lang]}
+                  </span>
+                  <span className="block text-sm sm:text-base font-semibold text-[#1A1E1B] tabular-nums">
+                    {PRACTITIONER_CONTACT.japanAccountNumber}
+                  </span>
+                  <span className="block text-xs text-[#525A53]">
+                    {PRACTITIONER_CONTACT.japanBankName[lang]}
+                  </span>
+                  <span className="block text-xs text-[#525A53]">
+                    {BOOKING_STRINGS.holderPrefix[lang]}
+                    {PRACTITIONER_CONTACT.japanAccountHolder[lang]}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    void handleCopyAccount(
+                      'jp',
+                      PRACTITIONER_CONTACT.japanAccountNumber
+                    )
+                  }
+                  className="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#1A1E1B] bg-[#EFF1EE] hover:bg-[#DFE3DD] rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  {copiedAccount === 'jp' ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-[#2C4C3E]" />
+                      <span>{BOOKING_STRINGS.copiedShort[lang]}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>{BOOKING_STRINGS.copyShort[lang]}</span>
                     </>
                   )}
                 </button>
@@ -591,10 +859,10 @@ export function BookingSection({
               <div className="space-y-1.5 text-xs text-[#525A53]">
                 <p>
                   <span className="font-medium text-[#1A1E1B]">
-                    {lang === 'mn' ? 'Утас: ' : '電話：'}
+                    {BOOKING_STRINGS.phonePrefix[lang]}
                   </span>
                   <a
-                    href={`tel:${PRACTITIONER_CONTACT.phone}`}
+                    href={`tel:${PRACTITIONER_CONTACT.phoneHref}`}
                     className="hover:text-[#2C4C3E] underline-offset-2 hover:underline tabular-nums"
                   >
                     {PRACTITIONER_CONTACT.phone}
@@ -602,7 +870,7 @@ export function BookingSection({
                 </p>
                 <p>
                   <span className="font-medium text-[#1A1E1B]">
-                    {lang === 'mn' ? 'Имэйл: ' : 'メール：'}
+                    {BOOKING_STRINGS.emailPrefix[lang]}
                   </span>
                   <a
                     href={`mailto:${PRACTITIONER_CONTACT.email}`}
@@ -637,12 +905,8 @@ export function BookingSection({
                   <Mail className="w-3.5 h-3.5 text-[#2C4C3E]" />
                   <span>
                     {testEmailStatus.state === 'sending'
-                      ? lang === 'mn'
-                        ? 'Тест мэйл илгээж байна...'
-                        : 'テストメール送信中...'
-                      : lang === 'mn'
-                      ? 'Resend тест мэйл илгээх'
-                      : 'Resendテストメールを送信'}
+                      ? BOOKING_STRINGS.sendingTestEmail[lang]
+                      : BOOKING_STRINGS.sendTestEmail[lang]}
                   </span>
                 </button>
                 {testEmailStatus.state === 'sent' && (
@@ -674,7 +938,7 @@ export function BookingSection({
                     className="inline-flex items-center gap-1 text-xs text-[#525A53] hover:text-[#1A1E1B] cursor-pointer"
                   >
                     <LogOut className="w-3 h-3" />
-                    <span>{lang === 'mn' ? 'Гарах' : 'ログアウト'}</span>
+                    <span>{BOOKING_STRINGS.signOut[lang]}</span>
                   </button>
                 )}
               </div>
@@ -682,9 +946,7 @@ export function BookingSection({
               {needsAuth ? (
                 <div className="space-y-2.5">
                   <p className="text-xs text-[#525A53] leading-relaxed">
-                    {lang === 'mn'
-                      ? 'Google Calendar-аа холбосноор хуваарь шалгах болон захиалсан цагаа календарьтаа шууд бүртгэх боломжтой.'
-                      : 'Googleカレンダーと連携すると、予定の確認や予約の直接登録ができます。'}
+                    {BOOKING_STRINGS.calendarConnectDesc[lang]}
                   </p>
                   <button
                     type="button"
@@ -718,9 +980,7 @@ export function BookingSection({
                     </svg>
                     <span>
                       {isLoggingIn
-                        ? lang === 'mn'
-                          ? 'Холбож байна...'
-                          : '接続中...'
+                        ? BOOKING_STRINGS.connecting[lang]
                         : 'Sign in with Google'}
                     </span>
                   </button>
@@ -742,7 +1002,7 @@ export function BookingSection({
                           loadingEvents ? 'animate-spin' : ''
                         }`}
                       />
-                      <span>{lang === 'mn' ? 'Шинэчлэх' : '更新'}</span>
+                      <span>{BOOKING_STRINGS.refresh[lang]}</span>
                     </button>
                   </div>
 
@@ -765,12 +1025,8 @@ export function BookingSection({
                   ) : (
                     <p className="text-xs text-[#525A53]">
                       {loadingEvents
-                        ? lang === 'mn'
-                          ? 'Хуваарь ачаалж байна...'
-                          : '予定を読み込み中...'
-                        : lang === 'mn'
-                        ? 'Ойрын хугацаанд бүртгэгдсэн цаг алга.'
-                        : '直近の予定はありません。'}
+                        ? BOOKING_STRINGS.loadingEvents[lang]
+                        : BOOKING_STRINGS.noEvents[lang]}
                     </p>
                   )}
                 </div>
@@ -878,30 +1134,61 @@ export function BookingSection({
                   </div>
                   <div className="flex justify-between items-center gap-4 pt-2 border-t border-[#DFE3DD]/70">
                     <span className="text-[#525A53]">
-                      {lang === 'mn' ? 'Төлбөрийн данс' : 'お振込口座番号'}
+                      {BOOKING_STRINGS.confirmedMnAccountLabel[lang]}
                     </span>
                     <div className="flex items-center gap-2">
                       <span className="font-semibold text-[#1A1E1B] tabular-nums">
-                        {PRACTITIONER_CONTACT.bankAccount}
+                        {PRACTITIONER_CONTACT.mongolianAccount}
                       </span>
                       <button
                         type="button"
-                        onClick={handleCopyBank}
+                        onClick={() =>
+                          void handleCopyAccount(
+                            'mn',
+                            PRACTITIONER_CONTACT.mongolianAccount
+                          )
+                        }
                         className="text-xs px-2.5 py-1 bg-[#EFF1EE] hover:bg-[#DFE3DD] rounded text-[#1A1E1B] cursor-pointer"
                       >
-                        {copiedBank
-                          ? lang === 'mn'
-                            ? 'Хуулагдлаа'
-                            : '済み'
-                          : lang === 'mn'
-                          ? 'Хуулах'
-                          : 'コピー'}
+                        {copiedAccount === 'mn'
+                          ? BOOKING_STRINGS.copiedCompact[lang]
+                          : BOOKING_STRINGS.copyShort[lang]}
+                      </button>
+                    </div>
+                  </div>
+                  <div className="flex justify-between items-start gap-4">
+                    <span className="text-[#525A53]">
+                      {BOOKING_STRINGS.confirmedJpAccountLabel[lang]}
+                    </span>
+                    <div className="flex items-start gap-2 text-right">
+                      <div className="text-xs sm:text-sm">
+                        <span className="block font-semibold text-[#1A1E1B] tabular-nums">
+                          {PRACTITIONER_CONTACT.japanAccountNumber}
+                        </span>
+                        <span className="block text-xs text-[#525A53]">
+                          {PRACTITIONER_CONTACT.japanBankName[lang]} ·{' '}
+                          {PRACTITIONER_CONTACT.japanAccountHolder[lang]}
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          void handleCopyAccount(
+                            'jp',
+                            PRACTITIONER_CONTACT.japanAccountNumber
+                          )
+                        }
+                        className="text-xs px-2.5 py-1 bg-[#EFF1EE] hover:bg-[#DFE3DD] rounded text-[#1A1E1B] cursor-pointer shrink-0"
+                      >
+                        {copiedAccount === 'jp'
+                          ? BOOKING_STRINGS.copiedCompact[lang]
+                          : BOOKING_STRINGS.copyShort[lang]}
                       </button>
                     </div>
                   </div>
                   <div className="flex justify-between gap-4">
                     <span className="text-[#525A53]">
-                      {lang === 'mn' ? 'Утас · Имэйл' : '電話・メール'}
+                      {BOOKING_STRINGS.phoneEmailLabel[lang]}
                     </span>
                     <span className="text-[#1A1E1B] text-right tabular-nums">
                       {PRACTITIONER_CONTACT.phone} · {PRACTITIONER_CONTACT.email}
@@ -928,9 +1215,7 @@ export function BookingSection({
                     )}
                     <span>
                       {bookingEmailStatus.state === 'sending'
-                        ? lang === 'mn'
-                          ? 'Имэйл мэдэгдэл илгээж байна...'
-                          : 'メール通知を送信中...'
+                        ? BOOKING_STRINGS.sendingBookingEmail[lang]
                         : bookingEmailStatus.message}
                     </span>
                   </div>
@@ -946,11 +1231,7 @@ export function BookingSection({
                       className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[44px] px-5 py-2.5 text-sm font-medium text-white bg-[#2C4C3E] hover:bg-[#20382E] rounded-md transition-colors"
                     >
                       <Calendar className="w-4 h-4" />
-                      <span>
-                        {lang === 'mn'
-                          ? 'Google Calendar дээр харах'
-                          : 'Googleカレンダーで確認'}
-                      </span>
+                      <span>{BOOKING_STRINGS.viewInCalendar[lang]}</span>
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   ) : (
@@ -967,9 +1248,7 @@ export function BookingSection({
                         >
                           <Calendar className="w-4 h-4" />
                           <span>
-                            {lang === 'mn'
-                              ? 'Google Calendar-т шууд бүртгэх'
-                              : 'Googleカレンダーに直接登録'}
+                            {BOOKING_STRINGS.addToCalendarDirect[lang]}
                           </span>
                         </button>
                       ) : (
@@ -980,11 +1259,7 @@ export function BookingSection({
                           className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 text-sm font-medium text-white bg-[#2C4C3E] hover:bg-[#20382E] rounded-md transition-colors cursor-pointer"
                         >
                           <Calendar className="w-4 h-4" />
-                          <span>
-                            {lang === 'mn'
-                              ? 'Google-ээр нэвтэрч календарьт бүртгэх'
-                              : 'Googleログインしてカレンダー登録'}
-                          </span>
+                          <span>{BOOKING_STRINGS.signInToCalendar[lang]}</span>
                         </button>
                       )}
 
@@ -996,11 +1271,7 @@ export function BookingSection({
                         rel="noopener noreferrer"
                         className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 text-sm font-medium text-[#1A1E1B] bg-[#EFF1EE] hover:bg-[#DFE3DD] rounded-md transition-colors"
                       >
-                        <span>
-                          {lang === 'mn'
-                            ? 'Google Calendar линкээр нэмэх'
-                            : 'Googleカレンダーで開く'}
-                        </span>
+                        <span>{BOOKING_STRINGS.openCalendarLink[lang]}</span>
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>
                     </div>
@@ -1033,8 +1304,12 @@ export function BookingSection({
                     {SERVICES.map((srv) => (
                       <option key={srv.id} value={srv.id}>
                         {srv.title[lang]} ({srv.durationMinutes}{' '}
-                        {lang === 'mn' ? 'мин' : '分'} · ¥
-                        {srv.priceJpy.toLocaleString('en-US')})
+                        {BOOKING_STRINGS.minUnit[lang]} · ¥
+                        {srv.priceJpy.toLocaleString('en-US')}
+                        {srv.mntPriceLabel
+                          ? ` / ${srv.mntPriceLabel[lang]}`
+                          : ''}
+                        )
                       </option>
                     ))}
                   </select>
@@ -1126,29 +1401,57 @@ export function BookingSection({
                   />
                 </div>
 
-                {/* Bank account reminder inside intake form */}
-                <div className="p-3.5 bg-[#F7F8F6] border border-[#DFE3DD] rounded-md text-xs text-[#525A53] flex flex-wrap items-center justify-between gap-2">
-                  <span>
-                    {lang === 'mn'
-                      ? 'Төлбөр шилжүүлэх данс:'
-                      : 'お振込先口座：'}{' '}
-                    <strong className="text-[#1A1E1B] tabular-nums">
-                      {PRACTITIONER_CONTACT.bankAccount}
-                    </strong>
-                  </span>
-                  <button
-                    type="button"
-                    onClick={handleCopyBank}
-                    className="text-[#2C4C3E] font-medium hover:underline cursor-pointer"
-                  >
-                    {copiedBank
-                      ? lang === 'mn'
-                        ? 'Хуулагдлаа'
-                        : 'コピー済み'
-                      : lang === 'mn'
-                      ? 'Данс хуулах'
-                      : '口座番号をコピー'}
-                  </button>
+                {/* Bank accounts reminder inside intake form */}
+                <div className="p-3.5 bg-[#F7F8F6] border border-[#DFE3DD] rounded-md text-xs text-[#525A53] space-y-2">
+                  <p className="font-semibold text-[#1A1E1B]">
+                    {BOOKING_STRINGS.paymentReminderPrefix[lang]}
+                  </p>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span>
+                      {BOOKING_STRINGS.mongolianAccountLabel[lang]}:{' '}
+                      <strong className="text-[#1A1E1B] tabular-nums">
+                        {PRACTITIONER_CONTACT.mongolianAccount}
+                      </strong>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        void handleCopyAccount(
+                          'mn',
+                          PRACTITIONER_CONTACT.mongolianAccount
+                        )
+                      }
+                      className="text-[#2C4C3E] font-medium hover:underline cursor-pointer"
+                    >
+                      {copiedAccount === 'mn'
+                        ? BOOKING_STRINGS.copiedShort[lang]
+                        : BOOKING_STRINGS.copyAccountBtn[lang]}
+                    </button>
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-[#DFE3DD]/70">
+                    <span>
+                      {BOOKING_STRINGS.japanAccountLabel[lang]}:{' '}
+                      <strong className="text-[#1A1E1B] tabular-nums">
+                        {PRACTITIONER_CONTACT.japanAccountNumber}
+                      </strong>{' '}
+                      ({PRACTITIONER_CONTACT.japanBankName[lang]} ·{' '}
+                      {PRACTITIONER_CONTACT.japanAccountHolder[lang]})
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        void handleCopyAccount(
+                          'jp',
+                          PRACTITIONER_CONTACT.japanAccountNumber
+                        )
+                      }
+                      className="text-[#2C4C3E] font-medium hover:underline cursor-pointer"
+                    >
+                      {copiedAccount === 'jp'
+                        ? BOOKING_STRINGS.copiedShort[lang]
+                        : BOOKING_STRINGS.copyAccountBtn[lang]}
+                    </button>
+                  </div>
                 </div>
 
                 <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[#DFE3DD]">
@@ -1189,14 +1492,10 @@ export function BookingSection({
               id="calendar-confirm-title"
               className="font-display text-2xl font-semibold text-[#1A1E1B]"
             >
-              {lang === 'mn'
-                ? 'Google Calendar дээр үйл явдал үүсгэх үү?'
-                : 'Googleカレンダーに予定を登録しますか？'}
+              {BOOKING_STRINGS.modalTitle[lang]}
             </h3>
             <p className="mt-2 text-sm text-[#525A53] leading-relaxed">
-              {lang === 'mn'
-                ? 'Дараах мэдээллийг таны Google Calendar дээр нэмж, оролцогч руу урилга илгээнэ:'
-                : '以下の内容でGoogleカレンダーに新しい予定を作成します：'}
+              {BOOKING_STRINGS.modalDesc[lang]}
             </p>
 
             <div className="mt-4 p-4 bg-[#F7F8F6] border border-[#DFE3DD] rounded-md text-xs text-[#1A1E1B] space-y-1.5 whitespace-pre-line">
@@ -1207,7 +1506,7 @@ export function BookingSection({
                 {pendingCalendarPayload.isoDate} ·{' '}
                 {pendingCalendarPayload.startTime} JST (
                 {pendingCalendarPayload.durationMinutes}{' '}
-                {lang === 'mn' ? 'мин' : '分'})
+                {BOOKING_STRINGS.minUnit[lang]})
               </p>
               <p className="text-[#525A53] pt-2 border-t border-[#DFE3DD]">
                 {pendingCalendarPayload.description}
@@ -1221,7 +1520,7 @@ export function BookingSection({
                 disabled={isSyncingEvent}
                 className="min-h-[44px] px-4 py-2.5 text-sm font-medium text-[#1A1E1B] bg-[#EFF1EE] hover:bg-[#DFE3DD] rounded-md cursor-pointer"
               >
-                {lang === 'mn' ? 'Цуцлах' : 'キャンセル'}
+                {BOOKING_STRINGS.modalCancel[lang]}
               </button>
               <button
                 type="button"
@@ -1230,12 +1529,8 @@ export function BookingSection({
                 className="min-h-[44px] px-5 py-2.5 text-sm font-medium text-white bg-[#2C4C3E] hover:bg-[#20382E] rounded-md cursor-pointer disabled:opacity-60"
               >
                 {isSyncingEvent
-                  ? lang === 'mn'
-                    ? 'Бүртгэж байна...'
-                    : '登録中...'
-                  : lang === 'mn'
-                  ? 'Баталгаажуулж нэмэх'
-                  : '確認して登録する'}
+                  ? BOOKING_STRINGS.modalAdding[lang]
+                  : BOOKING_STRINGS.modalConfirm[lang]}
               </button>
             </div>
           </div>

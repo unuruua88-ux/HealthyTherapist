@@ -8,6 +8,84 @@ interface PWAInstallButtonProps {
   variant?: 'inline' | 'banner';
 }
 
+const PWA_COPY = {
+  installBtn: {
+    mn: 'Утсанд апп суулгах',
+    ja: 'アプリをインストール',
+    en: 'Install App',
+  },
+  iosBtn: {
+    mn: 'iPhone дээр суулгах',
+    ja: 'iPhoneに追加',
+    en: 'Add to iPhone',
+  },
+  guideBtn: {
+    mn: 'Утсанд суулгах заавар',
+    ja: 'ホーム画面に追加',
+    en: 'Add to Home Screen',
+  },
+  iconAlt: {
+    mn: 'Өнөр · Бие Сэтгэл апп дүрс',
+    ja: 'オノル アプリアイコン',
+    en: 'Unur Mind & Body app icon',
+  },
+  modalTitle: {
+    mn: 'Гар утсандаа апп болгож нэмэх',
+    ja: 'ホーム画面にアプリとして追加',
+    en: 'Add App to Home Screen',
+  },
+  modalSubtitle: {
+    mn: 'Өнөр · Бие Сэтгэлийн Орон Зай',
+    ja: 'オノル · 心身調和室',
+    en: 'Unur · Mind & Body Studio',
+  },
+  closeAria: {
+    mn: 'Хаах',
+    ja: '閉じる',
+    en: 'Close',
+  },
+  iosStep1Prefix: {
+    mn: 'Safari хөтчийн доод хэсэгт байрлах Share ',
+    ja: 'Safari画面下部の共有（Share）',
+    en: 'Tap the Share icon ',
+  },
+  iosStep1Suffix: {
+    mn: 'товчийг дарна уу.',
+    ja: 'アイコンをタップします。',
+    en: 'at the bottom of Safari.',
+  },
+  iosStep2: {
+    mn: 'Доош гүйлгээд "Add to Home Screen" (Нүүр дэлгэцэд нэмэх) сонголтыг дарна уу.',
+    ja: '下にスクロールして「ホーム画面に追加」を選択します。',
+    en: 'Scroll down and choose "Add to Home Screen".',
+  },
+  iosStep3: {
+    mn: 'Баруун дээд буланд байрлах "Add" (Нэмэх) товчийг дарснаар гар утсанд апп хэлбэрээр сууна.',
+    ja: '右上の「追加」をタップするとアプリとして登録されます。',
+    en: 'Tap "Add" in the top right corner to save it as an app.',
+  },
+  androidStep1: {
+    mn: 'Chrome эсвэл утасны хөтчийн баруун дээд цэс (⋮) дээр дарна уу.',
+    ja: 'Chromeなどのブラウザ右上のメニュー（⋮）を開きます。',
+    en: 'Open the browser menu (⋮) in the top right corner of Chrome.',
+  },
+  androidStep2: {
+    mn: '"Install app" эсвэл "Add to Home screen" (Нүүр дэлгэцэд нэмэх) цэсийг сонгоно уу.',
+    ja: '「アプリをインストール」または「ホーム画面に追加」を選択します。',
+    en: 'Select "Install app" or "Add to Home screen".',
+  },
+  androidStep3: {
+    mn: 'Суусны дараа үндсэн дэлгэцээсээ энгийн апп шиг шууд нээж цаг захиалах боломжтой.',
+    ja: '追加後はホーム画面から通常のアプリのようにすぐ起動できます。',
+    en: 'Once added, open it directly from your home screen to book anytime.',
+  },
+  doneBtn: {
+    mn: 'Ойлголоо',
+    ja: '閉じる',
+    en: 'Got It',
+  },
+};
+
 export function PWAInstallButton({
   lang,
   variant = 'inline',
@@ -19,18 +97,11 @@ export function PWAInstallButton({
     return null;
   }
 
-  const label =
-    lang === 'mn'
-      ? isInstallable
-        ? 'Утсанд апп суулгах'
-        : isIOS
-        ? 'iPhone дээр суулгах'
-        : 'Утсанд суулгах заавар'
-      : isInstallable
-      ? 'アプリをインストール'
-      : isIOS
-      ? 'iPhoneに追加'
-      : 'ホーム画面に追加';
+  const label = isInstallable
+    ? PWA_COPY.installBtn[lang]
+    : isIOS
+    ? PWA_COPY.iosBtn[lang]
+    : PWA_COPY.guideBtn[lang];
 
   const handleAction = async () => {
     if (isInstallable) {
@@ -71,7 +142,7 @@ export function PWAInstallButton({
               <div className="flex items-center gap-3.5">
                 <img
                   src="/pwa-192x192.png"
-                  alt={lang === 'mn' ? 'Өнөр · Бие Сэтгэл апп дүрс' : 'オノル アプリアイコン'}
+                  alt={PWA_COPY.iconAlt[lang]}
                   referrerPolicy="no-referrer"
                   className="w-12 h-12 rounded-xl object-cover border border-[#DFE3DD] shrink-0"
                 />
@@ -80,21 +151,17 @@ export function PWAInstallButton({
                     id="pwa-guide-title"
                     className="font-display text-2xl font-semibold text-[#1A1E1B] leading-tight"
                   >
-                    {lang === 'mn'
-                      ? 'Гар утсандаа апп болгож нэмэх'
-                      : 'ホーム画面にアプリとして追加'}
+                    {PWA_COPY.modalTitle[lang]}
                   </h3>
                   <p className="mt-0.5 text-xs text-[#525A53]">
-                    {lang === 'mn'
-                      ? 'Өнөр · Бие Сэтгэлийн Орон Зай'
-                      : 'オノル · 心身調和室'}
+                    {PWA_COPY.modalSubtitle[lang]}
                   </p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setShowGuide(false)}
-                aria-label={lang === 'mn' ? 'Хаах' : '閉じる'}
+                aria-label={PWA_COPY.closeAria[lang]}
                 className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-md text-[#525A53] hover:text-[#1A1E1B] hover:bg-[#EFF1EE] cursor-pointer"
               >
                 <X className="w-5 h-5" />
@@ -106,45 +173,19 @@ export function PWAInstallButton({
                 <ol className="space-y-3 list-decimal list-inside text-[#525A53]">
                   <li>
                     <span className="text-[#1A1E1B] font-medium">
-                      {lang === 'mn'
-                        ? 'Safari хөтчийн доод хэсэгт байрлах Share '
-                        : 'Safari画面下部の共有（Share）'}
+                      {PWA_COPY.iosStep1Prefix[lang]}
                     </span>
                     <Share className="inline w-4 h-4 mx-1 text-[#2C4C3E]" />
-                    <span>
-                      {lang === 'mn'
-                        ? 'товчийг дарна уу.'
-                        : 'アイコンをタップします。'}
-                    </span>
+                    <span>{PWA_COPY.iosStep1Suffix[lang]}</span>
                   </li>
-                  <li>
-                    {lang === 'mn'
-                      ? 'Доош гүйлгээд "Add to Home Screen" (Нүүр дэлгэцэд нэмэх) сонголтыг дарна уу.'
-                      : '下にスクロールして「ホーム画面に追加」を選択します。'}
-                  </li>
-                  <li>
-                    {lang === 'mn'
-                      ? 'Баруун дээд буланд байрлах "Add" (Нэмэх) товчийг дарснаар гар утсанд апп хэлбэрээр сууна.'
-                      : '右上の「追加」をタップするとアプリとして登録されます。'}
-                  </li>
+                  <li>{PWA_COPY.iosStep2[lang]}</li>
+                  <li>{PWA_COPY.iosStep3[lang]}</li>
                 </ol>
               ) : (
                 <ol className="space-y-3 list-decimal list-inside text-[#525A53]">
-                  <li>
-                    {lang === 'mn'
-                      ? 'Chrome эсвэл утасны хөтчийн баруун дээд цэс (⋮) дээр дарна уу.'
-                      : 'Chromeなどのブラウザ右上のメニュー（⋮）を開きます。'}
-                  </li>
-                  <li>
-                    {lang === 'mn'
-                      ? '"Install app" эсвэл "Add to Home screen" (Нүүр дэлгэцэд нэмэх) цэсийг сонгоно уу.'
-                      : '「アプリをインストール」または「ホーム画面に追加」を選択します。'}
-                  </li>
-                  <li>
-                    {lang === 'mn'
-                      ? 'Суусны дараа үндсэн дэлгэцээсээ энгийн апп шиг шууд нээж цаг захиалах боломжтой.'
-                      : '追加後はホーム画面から通常のアプリのようにすぐ起動できます。'}
-                  </li>
+                  <li>{PWA_COPY.androidStep1[lang]}</li>
+                  <li>{PWA_COPY.androidStep2[lang]}</li>
+                  <li>{PWA_COPY.androidStep3[lang]}</li>
                 </ol>
               )}
             </div>
@@ -154,7 +195,7 @@ export function PWAInstallButton({
               onClick={() => setShowGuide(false)}
               className="mt-6 w-full min-h-[44px] py-2.5 px-4 text-sm font-medium text-white bg-[#2C4C3E] hover:bg-[#20382E] rounded-md transition-colors cursor-pointer"
             >
-              {lang === 'mn' ? 'Ойлголоо' : '閉じる'}
+              {PWA_COPY.doneBtn[lang]}
             </button>
           </div>
         </div>

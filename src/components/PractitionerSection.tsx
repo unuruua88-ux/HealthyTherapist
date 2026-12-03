@@ -71,9 +71,24 @@ export function PractitionerSection({ lang }: PractitionerSectionProps) {
                 ))}
               </ul>
 
+              <div className="pt-5 border-t border-[#DFE3DD] space-y-2 text-xs text-[#525A53]">
+                <p className="font-semibold text-[#1A1E1B]">
+                  {PRACTITIONER_CONTACT.workingHours.title[lang]} ·{' '}
+                  <span className="text-[#2C4C3E]">
+                    {PRACTITIONER_CONTACT.workingHours.days[lang]}
+                  </span>
+                </p>
+                <p className="tabular-nums">
+                  {PRACTITIONER_CONTACT.workingHours.summer[lang]}
+                </p>
+                <p className="tabular-nums">
+                  {PRACTITIONER_CONTACT.workingHours.autumn[lang]}
+                </p>
+              </div>
+
               <div className="pt-5 border-t border-[#DFE3DD] flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
                 <a
-                  href={`tel:${PRACTITIONER_CONTACT.phone}`}
+                  href={`tel:${PRACTITIONER_CONTACT.phoneHref}`}
                   className="inline-flex items-center gap-2 text-[#1A1E1B] hover:text-[#2C4C3E] min-h-[44px] tabular-nums"
                 >
                   <Phone className="w-4 h-4 text-[#2C4C3E] shrink-0" />
@@ -117,7 +132,7 @@ export function PractitionerSection({ lang }: PractitionerSectionProps) {
                 <div className="space-y-4">
                   <div>
                     <p className="font-semibold text-base text-[#1A1E1B]">
-                      {item.name}
+                      {item.name[lang]}
                     </p>
                     <p className="text-xs text-[#525A53] mt-0.5">
                       {item.context[lang]}
@@ -130,19 +145,31 @@ export function PractitionerSection({ lang }: PractitionerSectionProps) {
                   <div className="space-y-3 pt-4 border-t border-[#DFE3DD] text-sm leading-relaxed">
                     <p className="text-[#525A53]">
                       <span className="font-semibold text-[#1A1E1B]">
-                        {lang === 'mn' ? 'Өмнө: ' : '変化前：'}
+                        {lang === 'mn'
+                          ? 'Өмнө: '
+                          : lang === 'ja'
+                          ? '変化前：'
+                          : 'Before: '}
                       </span>
                       {item.beforeState[lang]}
                     </p>
                     <p className="text-[#525A53]">
                       <span className="font-semibold text-[#1A1E1B]">
-                        {lang === 'mn' ? 'Явц: ' : '過程：'}
+                        {lang === 'mn'
+                          ? 'Явц: '
+                          : lang === 'ja'
+                          ? '過程：'
+                          : 'Process: '}
                       </span>
                       {item.changeProcess[lang]}
                     </p>
                     <p className="text-[#1A1E1B]">
                       <span className="font-semibold text-[#2C4C3E]">
-                        {lang === 'mn' ? 'Үр дүн: ' : '結果：'}
+                        {lang === 'mn'
+                          ? 'Үр дүн: '
+                          : lang === 'ja'
+                          ? '結果：'
+                          : 'Outcome: '}
                       </span>
                       {item.outcomeResult[lang]}
                     </p>

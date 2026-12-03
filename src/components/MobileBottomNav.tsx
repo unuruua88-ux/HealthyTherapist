@@ -7,6 +7,22 @@ interface MobileBottomNavProps {
   onNavigate: (id: 'top' | 'mind-body-check' | 'services' | 'booking') => void;
 }
 
+const LABELS: Record<
+  'top' | 'mind-body-check' | 'services' | 'booking',
+  Record<Language, string>
+> = {
+  top: { mn: 'Нүүр', ja: 'ホーム', en: 'Home' },
+  'mind-body-check': { mn: 'Сорил', ja: 'チェック', en: 'Check' },
+  services: { mn: 'Үйлчилгээ', ja: 'メニュー', en: 'Services' },
+  booking: { mn: 'Захиалга', ja: '予約', en: 'Book' },
+};
+
+const NAV_ARIA: Record<Language, string> = {
+  mn: 'Гар утасны үндсэн цэс',
+  ja: 'モバイルナビゲーション',
+  en: 'Mobile navigation',
+};
+
 export function MobileBottomNav({
   lang,
   activeSection,
@@ -19,29 +35,29 @@ export function MobileBottomNav({
   }> = [
     {
       id: 'top',
-      label: lang === 'mn' ? 'Нүүр' : 'ホーム',
+      label: LABELS.top[lang],
       icon: Home,
     },
     {
       id: 'mind-body-check',
-      label: lang === 'mn' ? 'Сорил' : 'チェック',
+      label: LABELS['mind-body-check'][lang],
       icon: Sparkles,
     },
     {
       id: 'services',
-      label: lang === 'mn' ? 'Үйлчилгээ' : 'メニュー',
+      label: LABELS.services[lang],
       icon: HeartHandshake,
     },
     {
       id: 'booking',
-      label: lang === 'mn' ? 'Захиалга' : '予約',
+      label: LABELS.booking[lang],
       icon: Calendar,
     },
   ];
 
   return (
     <nav
-      aria-label={lang === 'mn' ? 'Гар утасны үндсэн цэс' : 'モバイルナビゲーション'}
+      aria-label={NAV_ARIA[lang]}
       className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#F7F8F6]/95 backdrop-blur-md border-t border-[#DFE3DD] pb-[env(safe-area-inset-bottom)]"
     >
       <div className="grid grid-cols-4 h-12">

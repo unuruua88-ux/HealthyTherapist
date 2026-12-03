@@ -65,9 +65,38 @@ export default function App() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
               <div className="lg:col-span-6 flex flex-col justify-between py-2">
                 <div>
-                  <p className="text-xs font-medium tracking-wide text-[#2C4C3E] mb-4">
-                    {UI_COPY.hero.regionNote[lang]}
-                  </p>
+                  <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <p className="text-xs font-medium tracking-wide text-[#2C4C3E]">
+                      {UI_COPY.hero.regionNote[lang]}
+                    </p>
+                    <div
+                      role="group"
+                      aria-label={UI_COPY.footer.languageLabel[lang]}
+                      className="inline-flex p-0.5 bg-[#EFF1EE] border border-[#DFE3DD] rounded-md shrink-0"
+                    >
+                      {(
+                        [
+                          { id: 'mn', label: 'Монгол' },
+                          { id: 'ja', label: '日本語' },
+                          { id: 'en', label: 'English' },
+                        ] as const
+                      ).map((item) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => setLang(item.id)}
+                          aria-pressed={lang === item.id}
+                          className={`min-h-[34px] px-2.5 py-1 text-xs font-medium rounded transition-colors cursor-pointer whitespace-nowrap ${
+                            lang === item.id
+                              ? 'bg-white text-[#1A1E1B] shadow-xs'
+                              : 'text-[#525A53] hover:text-[#1A1E1B]'
+                          }`}
+                        >
+                          {item.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
                   <h1 className="font-display text-[clamp(2.25rem,4vw,3.6rem)] font-semibold text-[#1A1E1B] leading-[1.08] tracking-tight [text-wrap:balance]">
                     {UI_COPY.hero.headline[lang]}
                   </h1>
@@ -212,12 +241,25 @@ export default function App() {
             </div>
             <p className="text-xs text-[#525A53] flex flex-wrap items-center gap-x-3 gap-y-1 tabular-nums">
               <span>
-                {lang === 'mn' ? 'Данс: ' : '口座：'}
-                {PRACTITIONER_CONTACT.bankAccount}
+                {lang === 'mn'
+                  ? 'Монгол данс: '
+                  : lang === 'ja'
+                  ? 'モンゴル口座：'
+                  : 'MN Account: '}
+                {PRACTITIONER_CONTACT.mongolianAccount}
+              </span>
+              <span aria-hidden="true">·</span>
+              <span>
+                {lang === 'mn'
+                  ? 'Япон данс: '
+                  : lang === 'ja'
+                  ? '日本口座：'
+                  : 'JP Account: '}
+                {PRACTITIONER_CONTACT.japanAccountNumber} ({PRACTITIONER_CONTACT.japanBankName[lang]})
               </span>
               <span aria-hidden="true">·</span>
               <a
-                href={`tel:${PRACTITIONER_CONTACT.phone}`}
+                href={`tel:${PRACTITIONER_CONTACT.phoneHref}`}
                 className="hover:text-[#1A1E1B]"
               >
                 {PRACTITIONER_CONTACT.phone}
@@ -239,6 +281,11 @@ export default function App() {
                 <span>{PRACTITIONER_CONTACT.facebookPageLabel}</span>
                 <ExternalLink className="w-3 h-3" />
               </a>
+            </p>
+            <p className="text-xs text-[#525A53] tabular-nums">
+              {PRACTITIONER_CONTACT.workingHours.days[lang]} ·{' '}
+              {PRACTITIONER_CONTACT.workingHours.summer[lang]} ·{' '}
+              {PRACTITIONER_CONTACT.workingHours.autumn[lang]}
             </p>
             <p className="text-xs text-[#525A53]">
               {UI_COPY.footer.copyright[lang]}
@@ -281,28 +328,27 @@ export default function App() {
                 {UI_COPY.footer.languageLabel[lang]}
               </span>
               <div className="inline-flex p-0.5 bg-[#EFF1EE] border border-[#DFE3DD] rounded-md">
-                <button
-                  type="button"
-                  onClick={() => setLang('mn')}
-                  className={`min-h-[36px] px-2.5 py-1 text-xs font-medium rounded transition-colors cursor-pointer whitespace-nowrap ${
-                    lang === 'mn'
-                      ? 'bg-white text-[#1A1E1B] shadow-xs'
-                      : 'text-[#525A53] hover:text-[#1A1E1B]'
-                  }`}
-                >
-                  Монгол
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setLang('ja')}
-                  className={`min-h-[36px] px-2.5 py-1 text-xs font-medium rounded transition-colors cursor-pointer whitespace-nowrap ${
-                    lang === 'ja'
-                      ? 'bg-white text-[#1A1E1B] shadow-xs'
-                      : 'text-[#525A53] hover:text-[#1A1E1B]'
-                  }`}
-                >
-                  日本語
-                </button>
+                {(
+                  [
+                    { id: 'mn', label: 'Монгол' },
+                    { id: 'ja', label: '日本語' },
+                    { id: 'en', label: 'English' },
+                  ] as const
+                ).map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setLang(item.id)}
+                    aria-pressed={lang === item.id}
+                    className={`min-h-[36px] px-2.5 py-1 text-xs font-medium rounded transition-colors cursor-pointer whitespace-nowrap ${
+                      lang === item.id
+                        ? 'bg-white text-[#1A1E1B] shadow-xs'
+                        : 'text-[#525A53] hover:text-[#1A1E1B]'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
               </div>
             </div>
           </div>

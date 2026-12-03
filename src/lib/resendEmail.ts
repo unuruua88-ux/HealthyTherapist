@@ -1,7 +1,9 @@
 export type EmailRequestType = 'booking' | 'test';
+export type EmailLang = 'mn' | 'ja' | 'en';
 
 export interface BookingEmailPayload {
   type: EmailRequestType;
+  lang?: EmailLang;
   name?: string;
   contact?: string;
   serviceTitle?: string;
@@ -22,8 +24,10 @@ export interface SendEmailResult {
 }
 
 const PRACTITIONER_RECIPIENT = 'unuruu.a88@gmail.com';
-const BANK_ACCOUNT = '5561237264';
-const PRACTITIONER_PHONE = '08057848886';
+const MONGOLIAN_BANK_ACCOUNT = 'MN60 0005 00 5561237264';
+const JAPAN_BANK_ACCOUNT =
+  '11360-15681401 (ゆうちょ銀行 · 名前：ウヌルジャルガル　アマガランバヤル)';
+const PRACTITIONER_PHONE = '+81 80-5784-8886';
 const FACEBOOK_PAGE =
   'https://www.facebook.com/search/top?q=eternal%20knowledge';
 
@@ -41,17 +45,31 @@ function cleanText(value: unknown, maxLen: number): string {
   return value.trim().slice(0, maxLen);
 }
 
+function pickMsg(lang: EmailLang, map: Record<EmailLang, string>): string {
+  return map[lang] || map.mn;
+}
+
 export async function sendBookingEmailWithResend(
   rawBody: unknown
 ): Promise<SendEmailResult> {
+  const rawLang =
+    rawBody && typeof rawBody === 'object'
+      ? (rawBody as Record<string, unknown>).lang
+      : undefined;
+  const lang: EmailLang =
+    rawLang === 'ja' || rawLang === 'en' ? rawLang : 'mn';
+
   const apiKey = process.env.RESEND_API_KEY?.trim();
   if (!apiKey) {
     return {
       ok: false,
       status: 503,
       configured: false,
-      message:
-        'RESEND_API_KEY тохируулагдаагүй байна. Settings -> Secrets (эсвэл Vercel Environment Variables) хэсэгт RESEND_API_KEY нэмнэ үү.',
+      message: pickMsg(lang, {
+        mn: 'RESEND_API_KEY тохируулагдаагүй байна. Settings -> Secrets (эсвэл Vercel Environment Variables) хэсэгт RESEND_API_KEY нэмнэ үү.',
+        ja: 'RESEND_API_KEY が未設定です。環境変数に RESEND_API_KEY を設定してください。',
+        en: 'RESEND_API_KEY is not configured yet. Please add RESEND_API_KEY to your environment variables.',
+      }),
     };
   }
 
@@ -60,7 +78,11 @@ export async function sendBookingEmailWithResend(
       ok: false,
       status: 400,
       configured: true,
-      message: 'Хүсэлтийн мэдээлэл буруу байна.',
+      message: pickMsg(lang, {
+        mn: 'Хүсэлтийн мэдээлэл буруу байна.',
+        ja: 'リクエスト内容が正しくありません。',
+        en: 'Invalid request payload.',
+      }),
     };
   }
 
@@ -83,7 +105,8 @@ export async function sendBookingEmailWithResend(
         <p>Сайн байна уу, Өнөржаргал аа. Энэ бол таны сайтаас илгээсэн тестийн имэйл юм.</p>
         <p style="margin-top: 16px; padding: 12px; background: #F7F8F6; border: 1px solid #DFE3DD; border-radius: 6px;">
           <strong>Бүртгэлтэй мэдээлэл:</strong><br/>
-          Данс: ${BANK_ACCOUNT}<br/>
+          Монгол данс: ${MONGOLIAN_BANK_ACCOUNT}<br/>
+          Япон данс: ${JAPAN_BANK_ACCOUNT}<br/>
           Утас: ${PRACTITIONER_PHONE}<br/>
           Имэйл: ${PRACTITIONER_RECIPIENT}<br/>
           Facebook: ${FACEBOOK_PAGE}
@@ -93,7 +116,8 @@ export async function sendBookingEmailWithResend(
     text = [
       'Resend имэйл холболт амжилттай ажиллаж байна.',
       'Сайн байна уу, Өнөржаргал аа. Энэ бол таны сайтаас илгээсэн тестийн имэйл юм.',
-      `Данс: ${BANK_ACCOUNT}`,
+      `Монгол данс: ${MONGOLIAN_BANK_ACCOUNT}`,
+      `Япон данс: ${JAPAN_BANK_ACCOUNT}`,
       `Утас: ${PRACTITIONER_PHONE}`,
       `Имэйл: ${PRACTITIONER_RECIPIENT}`,
     ].join('\n');
@@ -104,6 +128,7 @@ export async function sendBookingEmailWithResend(
     const dateLabel = cleanText(body.dateLabel, 80);
     const timeSlot = cleanText(body.timeSlot, 40);
     const formatLabel = cleanText(body.formatLabel, 80);
+    const mntPriceLabel = cleanText(body.mntPriceLabel, 120);
     const notes = cleanText(body.notes, 1500);
     const durationMinutes =
       typeof body.durationMinutes === 'number' &&
@@ -120,9 +145,17 @@ export async function sendBookingEmailWithResend(
         ok: false,
         status: 400,
         configured: true,
-        message: 'Захиалгын шаардлагатай талбарууд дутуу байна.',
+        message: pickMsg(lang, {
+          mn: 'Захиалгын шаардлагатай талбарууд дутуу байна.',
+          ja: '予約に必要な項目が不足しています。',
+          en: 'Required booking fields are missing.',
+        }),
       };
     }
+
+    const priceDisplay = mntPriceLabel
+      ? `¥${priceJpy.toLocaleString('en-US')} / ${mntPriceLabel}`
+      : `¥${priceJpy.toLocaleString('en-US')}`;
 
     subject = `Шинэ цаг захиалга: ${name} (${dateLabel} · ${timeSlot})`;
     html = `
@@ -131,7 +164,7 @@ export async function sendBookingEmailWithResend(
         <table style="width: 100%; border-collapse: collapse; margin-top: 8px;">
           <tr><td style="padding: 8px 0; color: #525A53;">Үйлчлүүлэгч:</td><td style="padding: 8px 0; font-weight: 600;">${escapeHtml(name)}</td></tr>
           <tr><td style="padding: 8px 0; color: #525A53;">Холбоо барих:</td><td style="padding: 8px 0;">${escapeHtml(contact)}</td></tr>
-          <tr><td style="padding: 8px 0; color: #525A53;">Үйлчилгээ:</td><td style="padding: 8px 0;">${escapeHtml(serviceTitle)} (${durationMinutes} мин · ¥${priceJpy.toLocaleString('en-US')})</td></tr>
+          <tr><td style="padding: 8px 0; color: #525A53;">Үйлчилгээ:</td><td style="padding: 8px 0;">${escapeHtml(serviceTitle)} (${durationMinutes} мин · ${escapeHtml(priceDisplay)})</td></tr>
           <tr><td style="padding: 8px 0; color: #525A53;">Өдөр ба цаг:</td><td style="padding: 8px 0; font-weight: 600;">${escapeHtml(dateLabel)} · ${escapeHtml(timeSlot)} JST</td></tr>
           <tr><td style="padding: 8px 0; color: #525A53;">Хэлбэр:</td><td style="padding: 8px 0;">${escapeHtml(formatLabel || 'Урлан · Биечлэн')}</td></tr>
         </table>
@@ -144,7 +177,9 @@ export async function sendBookingEmailWithResend(
             : ''
         }
         <p style="margin-top: 16px; font-size: 13px; color: #525A53;">
-          Төлбөрийн данс: ${BANK_ACCOUNT} · Утас: ${PRACTITIONER_PHONE}
+          Монгол данс: ${MONGOLIAN_BANK_ACCOUNT}<br/>
+          Япон данс: ${JAPAN_BANK_ACCOUNT}<br/>
+          Утас: ${PRACTITIONER_PHONE}
         </p>
       </div>
     `;
@@ -152,11 +187,13 @@ export async function sendBookingEmailWithResend(
       'Шинэ цаг захиалга ирлээ',
       `Үйлчлүүлэгч: ${name}`,
       `Холбоо барих: ${contact}`,
-      `Үйлчилгээ: ${serviceTitle} (${durationMinutes} мин · ¥${priceJpy})`,
+      `Үйлчилгээ: ${serviceTitle} (${durationMinutes} мин · ${priceDisplay})`,
       `Өдөр ба цаг: ${dateLabel} · ${timeSlot} JST`,
       `Хэлбэр: ${formatLabel || 'Урлан · Биечлэн'}`,
       notes ? `Тэмдэглэл: ${notes}` : '',
-      `Данс: ${BANK_ACCOUNT}`,
+      `Монгол данс: ${MONGOLIAN_BANK_ACCOUNT}`,
+      `Япон данс: ${JAPAN_BANK_ACCOUNT}`,
+      `Утас: ${PRACTITIONER_PHONE}`,
     ]
       .filter(Boolean)
       .join('\n');
@@ -190,7 +227,11 @@ export async function sendBookingEmailWithResend(
         configured: true,
         message:
           data.message ||
-          'Resend үйлчилгээ рүү имэйл илгээхэд алдаа гарлаа. Түлхүүр болон хаягаа шалгана уу.',
+          pickMsg(lang, {
+            mn: 'Resend үйлчилгээ рүү имэйл илгээхэд алдаа гарлаа. Түлхүүр болон хаягаа шалгана уу.',
+            ja: 'Resend へのメール送信に失敗しました。APIキーと送信元をご確認ください。',
+            en: 'Failed to send email via Resend. Please check your API key and sender settings.',
+          }),
       };
     }
 
@@ -201,15 +242,27 @@ export async function sendBookingEmailWithResend(
       id: data.id,
       message:
         reqType === 'test'
-          ? `${PRACTITIONER_RECIPIENT} хаяг руу тестийн имэйл амжилттай илгээгдлээ.`
-          : `${PRACTITIONER_RECIPIENT} хаяг руу захиалгын мэдэгдэл амжилттай илгээгдлээ.`,
+          ? pickMsg(lang, {
+              mn: `${PRACTITIONER_RECIPIENT} хаяг руу тестийн имэйл амжилттай илгээгдлээ.`,
+              ja: `${PRACTITIONER_RECIPIENT} 宛にテストメールを送信しました。`,
+              en: `Test email sent successfully to ${PRACTITIONER_RECIPIENT}.`,
+            })
+          : pickMsg(lang, {
+              mn: `${PRACTITIONER_RECIPIENT} хаяг руу захиалгын мэдэгдэл амжилттай илгээгдлээ.`,
+              ja: `${PRACTITIONER_RECIPIENT} 宛に予約通知メールを送信しました。`,
+              en: `Booking notification sent successfully to ${PRACTITIONER_RECIPIENT}.`,
+            }),
     };
   } catch {
     return {
       ok: false,
       status: 502,
       configured: true,
-      message: 'Resend сервертэй холбогдож чадсангүй.',
+      message: pickMsg(lang, {
+        mn: 'Resend сервертэй холбогдож чадсангүй.',
+        ja: 'Resend サーバーに接続できませんでした。',
+        en: 'Could not reach the Resend server.',
+      }),
     };
   }
 }

@@ -108,7 +108,7 @@ export function ServicesSection({
                       <span aria-hidden="true">·</span>
                       <span>
                         {service.durationMinutes}{' '}
-                        {lang === 'mn' ? 'мин' : '分'}
+                        {lang === 'mn' ? 'мин' : lang === 'ja' ? '分' : 'min'}
                       </span>
                       <span aria-hidden="true">·</span>
                       <span>{service.formatLabel[lang]}</span>
@@ -116,6 +116,14 @@ export function ServicesSection({
                       <span className="font-semibold text-[#1A1E1B]">
                         ¥{service.priceJpy.toLocaleString('en-US')}
                       </span>
+                      {service.mntPriceLabel && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span className="font-semibold text-[#2C4C3E]">
+                            {service.mntPriceLabel[lang]}
+                          </span>
+                        </>
+                      )}
                     </div>
 
                     <h3 className="font-display text-2xl md:text-3xl font-semibold text-[#1A1E1B] leading-snug">
@@ -147,9 +155,16 @@ export function ServicesSection({
                   </div>
 
                   <div className="pt-2 flex items-center justify-between gap-4">
-                    <span className="font-display text-2xl font-semibold text-[#1A1E1B] tabular-nums">
-                      ¥{service.priceJpy.toLocaleString('en-US')}
-                    </span>
+                    <div>
+                      <span className="font-display text-2xl font-semibold text-[#1A1E1B] tabular-nums block">
+                        ¥{service.priceJpy.toLocaleString('en-US')}
+                      </span>
+                      {service.mntPriceLabel && (
+                        <span className="block text-xs font-medium text-[#2C4C3E] mt-0.5 tabular-nums">
+                          {service.mntPriceLabel[lang]}
+                        </span>
+                      )}
+                    </div>
 
                     <button
                       type="button"

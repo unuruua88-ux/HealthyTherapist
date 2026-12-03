@@ -35,7 +35,9 @@ export function OfflineIndicator({ lang }: OfflineIndicatorProps) {
       <span>
         {lang === 'mn'
           ? 'Интернэтгүй горим — Хадгалсан мэдээллийг харуулж байна'
-          : 'オフラインモード — 保存済みデータを表示中'}
+          : lang === 'ja'
+          ? 'オフラインモード — 保存済みデータを表示中'
+          : 'Offline mode — showing cached details'}
       </span>
     </div>
   );
