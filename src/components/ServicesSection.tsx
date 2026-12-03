@@ -100,7 +100,11 @@ export function ServicesSection({
 
                 <div
                   className={`${
-                    spanTwo ? 'lg:col-span-7' : ''
+                    spanTwo
+                      ? service.image
+                        ? 'lg:col-span-7'
+                        : 'lg:col-span-12'
+                      : ''
                   } p-6 md:p-8 flex flex-col justify-between gap-6 flex-1`}
                 >
                   <div>

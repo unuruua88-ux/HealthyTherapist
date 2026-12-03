@@ -80,9 +80,10 @@ export default defineConfig(() => {
             },
           ],
         },
+        // Serve the service worker only from production builds. Workbox scans
+        // dev-dist during development, where there are no built assets to cache.
         devOptions: {
-          enabled: true,
-          type: 'module',
+          enabled: false,
         },
       }),
       // Copies src/assets into dist/ so root-relative URLs like

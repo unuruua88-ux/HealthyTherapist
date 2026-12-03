@@ -51,7 +51,7 @@ export const PRACTITIONER_CONTACT = {
   mongolianAccount: 'MN60 0005 00 5561237264',
   japanAccountNumber: '11360-15681401',
   japanBankName: {
-    mn: 'ゆうちょ銀行',
+    mn: 'Японы шуудангийн банк',
     ja: 'ゆうちょ銀行',
     en: 'Japan Post Bank (ゆうちょ銀行)',
   },
@@ -91,7 +91,6 @@ export const PRACTITIONER_CONTACT = {
 
 export const STUDIO_IMAGES = {
   hero: '/src/assets/images/hero_mind_body_studio_1796218145605.jpg',
-  bodywork: '/src/assets/images/therapy_bodywork_refined_1796293496562.jpg',
   counseling: '/src/assets/images/psychology_counseling_space_1796218147155.jpg',
   portrait: '/src/assets/images/practitioner_portrait_refined_1796293492371.jpg',
   diploma: '/src/assets/images/yumeiho_diploma_cabinet_1796293495805.jpg',
@@ -116,7 +115,7 @@ export const UI_COPY = {
       en: 'Services',
     },
     selfCheck: {
-      mn: 'Сорил',
+      mn: 'Чиглүүлэг',
       ja: '心身チェック',
       en: 'Self-Check',
     },
@@ -281,12 +280,12 @@ export const UI_COPY = {
   },
   servicesSection: {
     kicker: {
-      mn: 'Үйлчилгээний хөтөлбөр',
+      mn: 'Үйлчилгээний сонголт',
       ja: 'メニュー・料金',
       en: 'Programs & Fees',
     },
     title: {
-      mn: 'Таны хэрэгцээнд нийцсэн ганцаарчилсан уулзалтууд',
+      mn: 'Танд тохирох үйлчилгээг сонгоорой',
       ja: '今の状態に合わせて選べるプライベート・セッション',
       en: 'Individual sessions tailored to what you carry today',
     },
@@ -294,19 +293,19 @@ export const UI_COPY = {
       { id: 'all' as ServiceCategory, label: { mn: 'Бүгд', ja: 'すべて', en: 'All' } },
       {
         id: 'integrated' as ServiceCategory,
-        label: { mn: 'Нэгдсэн хөтөлбөр', ja: '心身統合', en: 'Integrated' },
+        label: { mn: 'Хосолсон', ja: '心身統合', en: 'Integrated' },
       },
       {
         id: 'psychology' as ServiceCategory,
-        label: { mn: 'Сэтгэлзүй', ja: '心理相談', en: 'Counseling' },
+        label: { mn: 'Зөвлөгөө', ja: '心理相談', en: 'Counseling' },
       },
       {
         id: 'bodywork' as ServiceCategory,
-        label: { mn: 'Бариа засал', ja: '手技療法', en: 'Bodywork' },
+        label: { mn: 'Биеийн засал', ja: '手技療法', en: 'Bodywork' },
       },
     ],
     selectCta: {
-      mn: 'Энэ үйлчилгээг сонгох',
+      mn: 'Сонгох',
       ja: 'このコースを選択',
       en: 'Select This Session',
     },
@@ -408,64 +407,64 @@ export const UI_COPY = {
   },
   booking: {
     kicker: {
-      mn: 'Уулзалт товлох',
+      mn: 'Уулзалтын хүсэлт',
       ja: 'ご予約・お問い合わせ',
       en: 'Book & Connect',
     },
     title: {
-      mn: 'Өөртөө нам гүм цаг гаргаарай',
+      mn: 'Цаг хүсэх',
       ja: 'ご自身のための静かな時間を予約する',
       en: 'Reserve a quiet hour for yourself',
     },
     subtitle: {
-      mn: 'Доорх хүснэгтээс боломжит өдөр, цагаа сонгон хүсэлтээ илгээнэ үү. Би 24 цагийн дотор танд хариу илгээж баталгаажуулна.',
+      mn: 'Үйлчилгээ, өдөр, цагаа сонгоод хүсэлтээ илгээнэ үү. 24 цагийн дотор тантай холбогдож, цагийг баталгаажуулна.',
       ja: 'ご希望の日時とメニューを選んで送信してください。24時間以内に詳細と場所のご案内をお送りします。',
       en: 'Choose your preferred date, time, and session below. I will confirm your appointment and share studio or video details within 24 hours.',
     },
     formatLabel: { mn: 'Уулзалтын хэлбэр', ja: '受講形式', en: 'Session Format' },
     formatInPerson: {
-      mn: 'Урлан · Биечлэн (Япон)',
+      mn: 'Японд биечлэн',
       ja: '対面スタジオ（日本）',
       en: 'In-Person Studio (Japan)',
     },
     formatOnline: {
-      mn: 'Онлайн видео уулзалт',
+      mn: 'Онлайн уулзалт',
       ja: 'オンライン通話',
       en: 'Online Video Call',
     },
     dayLabel: {
-      mn: 'Боломжит өдрүүд (JST · Японы цагаар)',
+      mn: 'Өдөр сонгох (Японы цагаар)',
       ja: 'ご希望日（日本時間 JST）',
       en: 'Available Dates (JST)',
     },
     timeLabel: {
-      mn: 'Цагийн сонголт',
+      mn: 'Цаг сонгох',
       ja: 'ご希望時間帯',
       en: 'Time Slot',
     },
     serviceField: {
-      mn: 'Сонгосон үйлчилгээ',
+      mn: 'Үйлчилгээ',
       ja: 'ご希望のコース',
       en: 'Selected Program',
     },
-    nameField: { mn: 'Таны нэр', ja: 'お名前', en: 'Your Name' },
+    nameField: { mn: 'Нэр', ja: 'お名前', en: 'Your Name' },
     namePlaceholder: {
       mn: 'Жишээ: Бат-Эрдэнэ Саран',
       ja: '例：山田 花子 / Saran',
       en: 'e.g. Saran Bat-Erdene',
     },
     contactField: {
-      mn: 'Имэйл эсвэл LINE / Утас',
+      mn: 'Холбоо барих мэдээлэл',
       ja: 'メールアドレス または LINE ID',
       en: 'Email, LINE ID, or Phone',
     },
     contactPlaceholder: {
-      mn: 'name@example.com эсвэл LINE ID',
+      mn: 'Имэйл, LINE ID эсвэл утасны дугаараа бичнэ үү.',
       ja: 'name@example.com / LINE ID',
       en: 'name@example.com or LINE ID',
     },
     notesField: {
-      mn: 'Одоогийн бие, сэтгэлийн байдал (заавал биш)',
+      mn: 'Нэмэлт мэдээлэл (заавал биш)',
       ja: '現在気になっている心身の状態（任意）',
       en: 'Current physical or emotional focus (optional)',
     },
@@ -475,17 +474,17 @@ export const UI_COPY = {
       en: 'e.g. Tight neck and shoulders lately, and my mind races before sleep...',
     },
     submitBtn: {
-      mn: 'Уулзалтын хүсэлт илгээх',
+      mn: 'Хүсэлт илгээх',
       ja: '予約リクエストを送信',
       en: 'Send Booking Request',
     },
     confirmedHeading: {
-      mn: 'Таны хүсэлтийг хүлээн авлаа',
+      mn: 'Хүсэлт хүлээн авлаа',
       ja: '予約リクエストを受け付けました',
       en: 'Your booking request has been received',
     },
     confirmedBody: {
-      mn: 'Өнөржаргал таны сонгосон цаг болон бичсэн мэдээлэлтэй танилцаад 24 цагийн дотор урлангийн хаяг эсвэл холбогдох линк илгээнэ.',
+      mn: 'Өнөржаргал хүсэлтийг тань шалгаад 24 цагийн дотор холбогдоно.',
       ja: '内容を確認のうえ、24時間以内にスタジオ住所またはオンライン接続先をお送りいたします。',
       en: 'Unurjargal will review your preferred slot and notes and send confirmation details within 24 hours.',
     },
@@ -549,12 +548,12 @@ export const SERVICES: PracticeService[] = [
     indexLabel: '01.',
     featured: true,
     title: {
-      mn: 'Бие ба Сэтгэлийг Нэгтгэх Үндсэн Уулзалт',
+      mn: 'Сэтгэл ба биеийн хосолсон уулзалт',
       ja: '心身統合・トータルケアセッション',
       en: 'Signature Mind-Body Integration Session',
     },
     subtitle: {
-      mn: 'Сэтгэлзүйн ярилцлага (40 мин) + Гүн тайвшруулах бариа засал (50 мин)',
+      mn: '40 минутын ярилцлага + 50 минутын биеийн засал',
       ja: '心理対話（40分）＋ 深層リリースマッサージ（50分）',
       en: 'Psychological counseling (40 min) + Deep-release bodywork (50 min)',
     },
@@ -566,7 +565,7 @@ export const SERVICES: PracticeService[] = [
     },
     priceJpy: 14000,
     description: {
-      mn: 'Эхний 40 минутад таны сэтгэлийг чилээж буй асуудал, түгшүүр, ядаргааны уг шалтгааныг хамтдаа цэгцлэн ярилцана. Дараагийн 50 минутад ярилцлагын явцад мэдрэгдсэн биеийн чангарлыг толгой, хүзүү, мөр, нуруу болон өрцний амьсгалын цэгүүдээр суллаж бие сэтгэлийг нэгэн зэрэг амраана.',
+      mn: 'Эхлээд таныг тайван сонсож, дараа нь биеийн чангаралд тохируулан биеийн засал хийнэ.',
       ja: '最初の40分で現在の心の重荷やストレスの背景を整理し、続く50分で対話中に見えた身体のこわばり（首・肩・背中・横隔膜周辺）を穏やかな手技で解きほぐす看板プログラムです。',
       en: 'We begin with 40 minutes of grounded psychological dialogue to clarify what feels heavy, followed by 50 minutes of targeted bodywork along the head, neck, shoulders, back, and diaphragm to release the physical imprint of stress.',
     },
@@ -587,24 +586,18 @@ export const SERVICES: PracticeService[] = [
         'Deeper breathing and steadier night sleep return',
       ],
     },
-    image: STUDIO_IMAGES.bodywork,
-    imageAlt: {
-      mn: 'Тайвшруулах бариа засал болон сэргээх хүрэлт',
-      ja: '穏やかな自然光の中で行う手技療法セッション',
-      en: 'Practitioner Unurjargal performing calm shoulder bodywork in natural daylight',
-    },
   },
   {
     id: 'psychology-60',
     category: 'psychology',
     indexLabel: '02.',
     title: {
-      mn: 'Сэтгэлзүйн Ганцаарчилсан Зөвлөгөө',
+      mn: 'Сэтгэлзүйн ганцаарчилсан зөвлөгөө',
       ja: '個別心理カウンセリング',
       en: 'Individual Psychological Counseling',
     },
     subtitle: {
-      mn: 'Соматик мэдрэмж ба амьсгалын чиглүүлэгтэй ярилцлага',
+      mn: 'Биеийн мэдрэмж, амьсгалд тулгуурласан ярилцлага',
       ja: '身体感覚と呼吸を大切にする対話セッション',
       en: 'Somatic awareness & breath-guided talk therapy',
     },
@@ -621,7 +614,7 @@ export const SERVICES: PracticeService[] = [
       en: '100,000 MNT (1 hr + 30 min free)',
     },
     description: {
-      mn: 'Гадаад оронд амьдрах сэтгэл зүйн дасан зохицолт, гэр бүлийн харилцаа, ажлын шаталт, эсвэл дотоод түгшүүрийг эх хэлээрээ ойлгуулж ярилцах аюулгүй орон зай. Биеийн мэдрэмжийг анзаарч, гэртээ хийх амьсгалын дасгалтай хослуулна.',
+      mn: 'Таныг зовоож буй зүйлсийг тайван ярилцана. Мөн амьсгал, биеийн мэдрэмжээ анзаарах энгийн аргыг хамт туршина.',
       ja: '異文化での暮らしによる孤立感、仕事のプレッシャー、人間関係や不安感について安心して話せる60分。身体感覚への気づきと日常で使える呼吸法もお伝えします。',
       en: 'A dedicated 60-minute space to work through cultural transition, burnout, family dynamics, or anxiety. Includes gentle somatic check-ins and practical breath resets you can use at home.',
     },
@@ -654,12 +647,12 @@ export const SERVICES: PracticeService[] = [
     category: 'bodywork',
     indexLabel: '03.',
     title: {
-      mn: 'Мэдрэл Амраах Гүн Бариа Засал',
+      mn: '60 минутын биеийн засал',
       ja: '自律神経リカバリー手技療法',
       en: 'Nervous-System Recovery Bodywork',
     },
     subtitle: {
-      mn: 'Толгой, хүзүү, нуруу болон цээжний булчин суллах засал',
+      mn: 'Хүзүү, мөр, нурууны чангаралд чиглэсэн',
       ja: '頭部・首肩・背部の深層リリースケア',
       en: 'Deep myofascial & pressure release for head, neck, chest, and back',
     },
@@ -671,7 +664,7 @@ export const SERVICES: PracticeService[] = [
     },
     priceJpy: 9500,
     description: {
-      mn: 'Нойргүйдэл, архаг ядаргаа, толгой өвдөлт болон мөр нурууны чангарлыг бууруулахад чиглэсэн уламжлалт бариа ба зөөлөн цэгэн даралт. Хүчтэй өвтгөх бус биеийн эсэргүүцлийг аажмаар суллах хэмнэлээр хийнэ.',
+      mn: 'Хүзүү, мөр, нурууны чангаралд тохируулсан зөөлөн биеийн засал.',
       ja: '不眠、慢性疲労、頭痛、首肩の強い張りに対応する手技療法。強い痛みを与えるのではなく、身体が自然と力を抜けるペースで深部のこわばりを解放します。',
       en: 'Focused manual therapy for insomnia, tension headaches, chronic fatigue, and stubborn shoulder tightness. Performed at a calm, unhurried pace that invites deep muscular release without harsh pain.',
     },
@@ -715,7 +708,7 @@ export const SERVICES: PracticeService[] = [
     },
     priceJpy: 52000,
     description: {
-      mn: 'Удаан хугацаанд хуримтлагдсан ядаргаа, архаг стресс болон сэтгэлзүйн гацааг тогтвортойгоор арилгах 1 сарын хөтөлбөр. Уулзалт бүрийн дараа бие сэтгэлийн өөрчлөлтийг тэмдэглэж, дараагийн алхмыг нарийвчилна.',
+      mn: '4 удаагийн уулзалтаар ахицаа хамтдаа үнэлж, цаашид хийх ажлаа тохирно.',
       ja: '長期間積み重なった疲労や心の停滞感を根本から整える1ヶ月間の集中ケア。各回の身体反応と心理的変化を記録しながら、無理のない回復曲線を描きます。',
       en: 'A one-month continuity track designed to unwind deeply rooted exhaustion and emotional stagnation. Each session builds on the last with gentle progress tracking and customized home practices.',
     },

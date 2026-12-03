@@ -12,7 +12,7 @@ const LABELS: Record<
   Record<Language, string>
 > = {
   top: { mn: 'Нүүр', ja: 'ホーム', en: 'Home' },
-  'mind-body-check': { mn: 'Сорил', ja: 'チェック', en: 'Check' },
+  'mind-body-check': { mn: 'Чиглүүлэг', ja: 'チェック', en: 'Check' },
   services: { mn: 'Үйлчилгээ', ja: 'メニュー', en: 'Services' },
   booking: { mn: 'Захиалга', ja: '予約', en: 'Book' },
 };

@@ -4,15 +4,14 @@ import { Language, UI_COPY } from '../data/practiceData';
 
 interface NavbarProps {
   lang: Language;
+  onLanguageChange: (lang: Language) => void;
   onBookClick: () => void;
 }
 
-export function Navbar({ lang, onBookClick }: NavbarProps) {
+export function Navbar({ lang, onLanguageChange, onBookClick }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navItems = [
-    { href: '#methodology', label: UI_COPY.nav.approach[lang] },
-    { href: '#mind-body-check', label: UI_COPY.nav.selfCheck[lang] },
     { href: '#services', label: UI_COPY.nav.services[lang] },
     { href: '#practitioner', label: UI_COPY.nav.practitioner[lang] },
   ];
@@ -50,8 +49,34 @@ export function Navbar({ lang, onBookClick }: NavbarProps) {
           ))}
         </nav>
 
-        {/* Zone 3: 1 primary CTA */}
         <div className="flex items-center gap-3 shrink-0">
+          <div
+            role="group"
+            aria-label={lang === 'mn' ? '\u0425\u044d\u043b \u0441\u043e\u043d\u0433\u043e\u0445' : lang === 'ja' ? '\u8a00\u8a9e\u3092\u9078\u629e' : 'Choose language'}
+            className="inline-flex items-center gap-0.5 p-0.5 bg-[#EFF1EE] border border-[#DFE3DD] rounded-md"
+          >
+            {([
+              { id: 'mn', label: 'MN', name: '\u041c\u043e\u043d\u0433\u043e\u043b \u0445\u044d\u043b' },
+              { id: 'ja', label: 'JP', name: '\u65e5\u672c\u8a9e' },
+              { id: 'en', label: 'EN', name: 'English' },
+            ] as const).map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onLanguageChange(item.id)}
+                aria-label={item.name}
+                aria-pressed={lang === item.id}
+                className={`min-h-9 min-w-9 px-2 text-xs font-medium rounded transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2C4C3E] ${
+                  lang === item.id
+                    ? 'bg-white text-[#1A1E1B] shadow-xs'
+                    : 'text-[#525A53] hover:text-[#1A1E1B]'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+
           <button
             type="button"
             onClick={onBookClick}

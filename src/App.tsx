@@ -6,14 +6,12 @@ import { MobileBottomNav } from './components/MobileBottomNav';
 import { Navbar } from './components/Navbar';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { PractitionerSection } from './components/PractitionerSection';
-import { PWAInstallButton } from './components/PWAInstallButton';
-import { ResilientImage } from './components/ResilientImage';
 import { ServicesSection } from './components/ServicesSection';
+import { SplashScreen } from './components/SplashScreen';
 import {
   Language,
   PRACTITIONER_CONTACT,
   SERVICES,
-  STUDIO_IMAGES,
   UI_COPY,
 } from './data/practiceData';
 
@@ -56,149 +54,47 @@ export default function App() {
 
   return (
     <div id="top" className="min-h-screen bg-[#F7F8F6] text-[#1A1E1B]">
-      <Navbar lang={lang} onBookClick={scrollToBooking} />
+      <SplashScreen lang={lang} />
+      <Navbar
+        lang={lang}
+        onLanguageChange={setLang}
+        onBookClick={scrollToBooking}
+      />
 
       <main>
         {/* Hero Section */}
-        <section className="pt-8 pb-14 md:pt-16 md:pb-20">
+        <section className="pt-12 pb-14 md:pt-20 md:pb-24">
           <div className="max-w-[1200px] mx-auto px-6">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-              <div className="lg:col-span-6 flex flex-col justify-between py-2">
+            <div className="max-w-3xl mx-auto text-center">
+              <div className="flex flex-col items-center">
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                  <div className="flex flex-wrap items-center justify-center gap-3 mb-6">
                     <p className="text-xs font-medium tracking-wide text-[#2C4C3E]">
-                      {UI_COPY.hero.regionNote[lang]}
+                      {lang === 'mn' ? '\u042f\u043f\u043e\u043d \u00b7 \u0411\u0438\u0435\u0447\u043b\u044d\u043d \u0431\u043e\u043b\u043e\u043d \u043e\u043d\u043b\u0430\u0439\u043d\u0430\u0430\u0440' : UI_COPY.hero.regionNote[lang]}
                     </p>
-                    <div
-                      role="group"
-                      aria-label={UI_COPY.footer.languageLabel[lang]}
-                      className="inline-flex p-0.5 bg-[#EFF1EE] border border-[#DFE3DD] rounded-md shrink-0"
-                    >
-                      {(
-                        [
-                          { id: 'mn', label: 'Монгол' },
-                          { id: 'ja', label: '日本語' },
-                          { id: 'en', label: 'English' },
-                        ] as const
-                      ).map((item) => (
-                        <button
-                          key={item.id}
-                          type="button"
-                          onClick={() => setLang(item.id)}
-                          aria-pressed={lang === item.id}
-                          className={`min-h-[34px] px-2.5 py-1 text-xs font-medium rounded transition-colors cursor-pointer whitespace-nowrap ${
-                            lang === item.id
-                              ? 'bg-white text-[#1A1E1B] shadow-xs'
-                              : 'text-[#525A53] hover:text-[#1A1E1B]'
-                          }`}
-                        >
-                          {item.label}
-                        </button>
-                      ))}
-                    </div>
                   </div>
-                  <h1 className="font-display text-[clamp(2.25rem,4vw,3.6rem)] font-semibold text-[#1A1E1B] leading-[1.08] tracking-tight [text-wrap:balance]">
-                    {UI_COPY.hero.headline[lang]}
+                  <h1 className="font-display text-[clamp(2.5rem,5vw,4.5rem)] font-semibold text-[#1A1E1B] leading-[1.08] tracking-tight [text-wrap:balance]">
+                    {lang === 'mn' ? '\u0421\u044d\u0442\u0433\u044d\u043b\u044d\u044d \u044f\u0440\u0438\u043b\u0446\u0430\u0436, \u0431\u0438\u0435\u044d \u0430\u043c\u0440\u0430\u0430\u0445 \u0446\u0430\u0433' : UI_COPY.hero.headline[lang]}
                   </h1>
-                  <p className="mt-6 text-base md:text-[17px] text-[#525A53] leading-relaxed max-w-xl">
-                    {UI_COPY.hero.lead[lang]}
+                  <p className="mt-5 text-base md:text-lg text-[#525A53] leading-relaxed max-w-2xl mx-auto">
+                    {lang === 'mn' ? '\u042f\u043f\u043e\u043d\u0434 \u0431\u0438\u0435\u0447\u043b\u044d\u043d \u044d\u0441\u0432\u044d\u043b \u043e\u043d\u043b\u0430\u0439\u043d\u0430\u0430\u0440 \u0437\u04e9\u0432\u043b\u04e9\u0433\u04e9\u04e9, \u0431\u0438\u0435\u0438\u0439\u043d \u0437\u0430\u0441\u0430\u043b \u0430\u0432\u0430\u0430\u0440\u0430\u0439. \u04e8\u04e9\u0440\u0442 \u0442\u043e\u0445\u0438\u0440\u043e\u0445 \u04af\u0439\u043b\u0447\u0438\u043b\u0433\u044d\u044d\u0433 \u0441\u043e\u043d\u0433\u043e\u043e\u0434 \u0446\u0430\u0433 \u0445\u04af\u0441\u044d\u0445\u044d\u0434 \u043b \u0431\u043e\u043b\u043d\u043e.' : UI_COPY.hero.lead[lang]}
                   </p>
                 </div>
 
-                <div className="mt-8 pt-6 flex flex-wrap items-center gap-3">
+                <div className="mt-8 flex flex-wrap justify-center items-center gap-3">
                   <button
                     type="button"
                     onClick={scrollToBooking}
                     className="min-h-[48px] px-6 py-3.5 text-sm font-medium text-white bg-[#2C4C3E] hover:bg-[#20382E] rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#2C4C3E]"
                   >
-                    {UI_COPY.hero.primaryCta[lang]}
+                    {lang === 'mn' ? '\u0426\u0430\u0433 \u0445\u04af\u0441\u044d\u0445' : UI_COPY.hero.primaryCta[lang]}
                   </button>
-                  <a
-                    href="#services"
-                    className="min-h-[48px] inline-flex items-center justify-center px-5 py-3.5 text-sm font-medium text-[#1A1E1B] border border-[#DFE3DD] bg-white hover:bg-[#EFF1EE] rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2C4C3E]"
-                  >
-                    {UI_COPY.hero.secondaryCta[lang]}
-                  </a>
-                  <PWAInstallButton lang={lang} />
-                </div>
-              </div>
-
-              <div className="lg:col-span-6">
-                <div className="aspect-[16/10] lg:aspect-auto lg:h-full min-h-[280px] rounded-lg overflow-hidden border border-[#DFE3DD] bg-[#EFF1EE]">
-                  <ResilientImage
-                    src={STUDIO_IMAGES.hero}
-                    alt={UI_COPY.hero.imageAlt[lang]}
-                    fallbackTitle={UI_COPY.brandWordmark[lang]}
-                    className="w-full h-full object-cover object-right"
-                  />
                 </div>
               </div>
             </div>
 
-            {/* 4-column Practice Rhythm Strip below Hero Split */}
-            <div className="mt-12 pt-8 border-t border-[#DFE3DD] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {UI_COPY.heroMetrics.map((metric) => (
-                <div key={metric.value.mn} className="space-y-1.5">
-                  <p className="font-display text-2xl font-semibold text-[#1A1E1B] tabular-nums">
-                    {metric.value[lang]}
-                  </p>
-                  <p className="text-sm text-[#525A53] leading-relaxed">
-                    {metric.label[lang]}
-                  </p>
-                </div>
-              ))}
-            </div>
           </div>
         </section>
-
-        {/* Methodology Section */}
-        <section
-          id="methodology"
-          className="py-20 md:py-24 border-t border-[#DFE3DD] bg-white"
-        >
-          <div className="max-w-[1200px] mx-auto px-6">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
-              <div className="lg:col-span-5">
-                <p className="text-xs font-medium tracking-wide text-[#2C4C3E] mb-3">
-                  {UI_COPY.methodology.kicker[lang]}
-                </p>
-                <h2 className="font-display text-3xl md:text-4xl font-semibold text-[#1A1E1B] leading-tight [text-wrap:balance]">
-                  {UI_COPY.methodology.title[lang]}
-                </h2>
-                <p className="mt-5 text-base text-[#525A53] leading-relaxed">
-                  {UI_COPY.methodology.intro[lang]}
-                </p>
-              </div>
-
-              <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6">
-                {UI_COPY.methodology.pillars.map((pillar) => (
-                  <div
-                    key={pillar.index}
-                    className="bg-[#F7F8F6] border border-[#DFE3DD] rounded-lg p-6 md:p-7 flex flex-col justify-between"
-                  >
-                    <div>
-                      <span className="font-display text-2xl font-semibold text-[#2C4C3E] tabular-nums">
-                        {pillar.index}
-                      </span>
-                      <h3 className="mt-3 font-display text-2xl font-semibold text-[#1A1E1B] leading-snug">
-                        {pillar.title[lang]}
-                      </h3>
-                      <p className="mt-3 text-sm md:text-[15px] text-[#525A53] leading-relaxed">
-                        {pillar.body[lang]}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Interactive Mind-Body Explorer */}
-        <MindBodyExplorer
-          lang={lang}
-          onSelectRecommendation={handleSelectRecommendation}
-        />
 
         {/* Services & Packages */}
         <ServicesSection
@@ -217,6 +113,12 @@ export default function App() {
           onChangeServiceId={setSelectedServiceId}
           prefilledNote={prefilledNote}
         />
+        {/* Interactive Mind-Body Explorer */}
+        <MindBodyExplorer
+          lang={lang}
+          onSelectRecommendation={handleSelectRecommendation}
+        />
+
       </main>
 
       {/* Quiet Footer (extra bottom padding on mobile for MobileBottomNav clearance) */}
@@ -298,12 +200,6 @@ export default function App() {
               className="flex flex-wrap items-center gap-5 text-xs font-medium text-[#525A53]"
             >
               <a
-                href="#methodology"
-                className="hover:text-[#1A1E1B] whitespace-nowrap"
-              >
-                {UI_COPY.nav.approach[lang]}
-              </a>
-              <a
                 href="#mind-body-check"
                 className="hover:text-[#1A1E1B] whitespace-nowrap"
               >
@@ -323,34 +219,6 @@ export default function App() {
               </a>
             </nav>
 
-            <div className="flex items-center gap-2">
-              <span className="text-xs text-[#525A53]">
-                {UI_COPY.footer.languageLabel[lang]}
-              </span>
-              <div className="inline-flex p-0.5 bg-[#EFF1EE] border border-[#DFE3DD] rounded-md">
-                {(
-                  [
-                    { id: 'mn', label: 'Монгол' },
-                    { id: 'ja', label: '日本語' },
-                    { id: 'en', label: 'English' },
-                  ] as const
-                ).map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setLang(item.id)}
-                    aria-pressed={lang === item.id}
-                    className={`min-h-[36px] px-2.5 py-1 text-xs font-medium rounded transition-colors cursor-pointer whitespace-nowrap ${
-                      lang === item.id
-                        ? 'bg-white text-[#1A1E1B] shadow-xs'
-                        : 'text-[#525A53] hover:text-[#1A1E1B]'
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
       </footer>
