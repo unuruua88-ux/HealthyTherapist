@@ -99,7 +99,7 @@ export const STUDIO_IMAGES = {
 
 export const UI_COPY = {
   brandWordmark: {
-    mn: 'Сонжоо · Өөрийгөө таньж, бие, сэтгэлийн амар амгаланг мэдэр.',
+    mn: 'Сонжоо · Бие, сэтгэлийн амар амгаланг өдөр бүр мэдэрнэ.',
     ja: 'オノル · 心身調和室',
     en: 'Unur · Mind & Body',
   },
