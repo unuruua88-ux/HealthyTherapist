@@ -75,7 +75,11 @@ export function ServicesSection({
                 key={service.id}
                 className={`bg-white border rounded-lg overflow-hidden transition-colors duration-150 flex flex-col ${
                   spanTwo ? 'lg:col-span-2 lg:grid lg:grid-cols-12' : ''
-                } ${isChosen ? 'border-[#2C4C3E]' : 'border-[#DFE3DD]'}`}
+                } ${
+                  isChosen
+                    ? 'border-[#2C4C3E] ring-1 ring-[#2C4C3E]'
+                    : 'border-[#DFE3DD]'
+                }`}
               >
                 {service.image && (
                   <div
@@ -169,11 +173,7 @@ export function ServicesSection({
                     <button
                       type="button"
                       onClick={() => onSelectService(service.id)}
-                      className={`inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#2C4C3E] ${
-                        isChosen
-                          ? 'bg-[#2C4C3E] text-white'
-                          : 'bg-[#EFF1EE] text-[#1A1E1B] hover:bg-[#2C4C3E] hover:text-white'
-                      }`}
+                      className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 text-sm font-medium rounded-md bg-[#2C4C3E] hover:bg-[#20382E] text-white transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#2C4C3E]"
                     >
                       <span>{UI_COPY.servicesSection.selectCta[lang]}</span>
                       <ArrowRight className="w-4 h-4" />
