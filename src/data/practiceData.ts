@@ -63,8 +63,8 @@ export const PRACTITIONER_CONTACT = {
   phone: '+81 80-5784-8886',
   phoneHref: '+818057848886',
   email: 'Unuruu.a88@gmail.com',
-  facebookPageUrl: 'https://www.facebook.com/search/top?q=eternal%20knowledge',
-  facebookPageLabel: 'Eternal Knowledge (Facebook)',
+  facebookPageUrl: 'https://www.facebook.com/search/top?q=healthy%20and%20happy%20life',
+  facebookPageLabel: 'Healthy and happy life (Facebook)',
   workingHours: {
     title: {
       mn: 'Ажиллах цагийн хуваарь',

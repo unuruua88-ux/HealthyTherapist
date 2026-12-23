@@ -29,7 +29,7 @@ const JAPAN_BANK_ACCOUNT =
   '11360-15681401 (ゆうちょ銀行 · 名前：ウヌルジャルガル　アマガランバヤル)';
 const PRACTITIONER_PHONE = '+81 80-5784-8886';
 const FACEBOOK_PAGE =
-  'https://www.facebook.com/search/top?q=eternal%20knowledge';
+  'https://www.facebook.com/search/top?q=healthy%20and%20happy%20life';
 
 function escapeHtml(value: string): string {
   return value
